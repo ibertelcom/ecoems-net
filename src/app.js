@@ -137,7 +137,7 @@
       salida.innerHTML = `
         <p class="res-titulo">${art(nombre) === "el" ? "El" : "La"} ${nombre} pidió ${a26} aciertos en 2026</p>
         <ul class="res-anios"><li>2024 <b>${a24}</b></li><li>2025 <b>${a25}</b></li><li>2026 <b>${a26}</b></li></ul>
-        <p class="res-meta">Meta Tepo 2027 <span class="chip-meta">${e.m}</span> de 128</p>
+        <p class="res-meta">Tepo 🐰 recomienda <span class="chip-meta">${e.m}</span> de 128</p>
         <p class="res-acciones"><a href="/escuelas/${e.s}/">Ver la escuela</a><a href="${app}">¿Le alcanza con lo que sabe hoy? Haz el diagnóstico gratis</a></p>`;
       salida.hidden = false;
     }
@@ -259,7 +259,7 @@
         ${fila("Aciertos 2026", (e) => `<b class="${e.a[2] === max && es.length > 1 ? "comp-max" : ""}">${e.a[2]}</b>`)}
         ${fila("Aciertos 2025", (e) => e.a[1])}
         ${fila("Aciertos 2024", (e) => e.a[0])}
-        ${fila("Meta Tepo 2027", (e) => `<span class="chip-meta">${e.m}</span>`)}
+        ${fila("Tepo 🐰 recomienda", (e) => `<span class="chip-meta">${e.m}</span>`)}
         ${fila("Tipo", (e) => (e.l === "voca" ? `Bachillerato bivalente con carrera técnica${e.ar ? `, ${esc(e.ar)}` : ""}` : e.l === "cch" ? "Bachillerato UNAM, plan semestral, pase reglamentado" : "Bachillerato UNAM, plan anual, pase reglamentado"))}
         ${fila("Alcaldía o municipio", (e) => esc(e.z ?? "Por confirmar"))}
         ${fila("Dirección", (e) => esc(e.d ?? "Consulta el sitio oficial"))}
@@ -283,7 +283,7 @@
       const a = +aciertos.value || 0;
       lista.innerHTML = orden.map((s, i) => {
         const e = por[s]; const t = tipo(a, e);
-        return `<li data-linea="${e.l}"><span class="lo-num">${i + 1}</span><span class="lo-nombre"><a href="/escuelas/${e.s}/">${esc(e.n)}</a><small>Aciertos 2026: ${e.a[2]} · meta ${e.m}</small></span><span class="lo-etq" data-tipo="${t}">${ETQ[t]}</span>
+        return `<li data-linea="${e.l}"><span class="lo-num">${i + 1}</span><span class="lo-nombre"><a href="/escuelas/${e.s}/">${esc(e.n)}</a><small>Aciertos 2026: ${e.a[2]} · Tepo 🐰 recomienda ${e.m}</small></span><span class="lo-etq" data-tipo="${t}">${ETQ[t]}</span>
           <span class="lo-btns"><button type="button" data-mover="-1" data-i="${i}" aria-label="Subir ${esc(e.c)}"${i === 0 ? " disabled" : ""}>↑</button><button type="button" data-mover="1" data-i="${i}" aria-label="Bajar ${esc(e.c)}"${i === orden.length - 1 ? " disabled" : ""}>↓</button><button type="button" data-quitar="${i}" aria-label="Quitar ${esc(e.c)}">×</button></span></li>`;
       }).join("") || `<li class="vacia">Tu lista está vacía. Agrega escuelas desde el selector.</li>`;
       const tipos = orden.map((s) => tipo(a, por[s]));
@@ -418,8 +418,8 @@
   function razones(e, A, area) {
     const r = [];
     const pl = (n, t) => `${n} ${t}${n === 1 ? "" : "s"}`;
-    if (e.t === "alcanza") r.push(A === e.m ? `Llega justo a la meta Tepo (${e.m}).` : `Le sobran ${pl(A - e.m, "acierto")} sobre la meta Tepo (${e.m}).`);
-    else if (e.t === "orilla") r.push(`${A === e.a[2] ? "Iguala" : "Pasa"} los ${e.a[2]} aciertos que pidió en 2026; le ${e.m - A === 1 ? "falta" : "faltan"} ${pl(e.m - A, "acierto")} para la meta Tepo.`);
+    if (e.t === "alcanza") r.push(A === e.m ? `Llega justo a lo que Tepo 🐰 recomienda (${e.m}).` : `Le sobran ${pl(A - e.m, "acierto")} sobre lo que Tepo 🐰 recomienda (${e.m}).`);
+    else if (e.t === "orilla") r.push(`${A === e.a[2] ? "Iguala" : "Pasa"} los ${e.a[2]} aciertos que pidió en 2026; le ${e.m - A === 1 ? "falta" : "faltan"} ${pl(e.m - A, "acierto")} para lo que Tepo 🐰 recomienda.`);
     else r.push(`Le ${e.a[2] - A === 1 ? "falta" : "faltan"} ${pl(e.a[2] - A, "acierto")} para los ${e.a[2]} que pidió en 2026.`);
     if (e.dist !== null) r.push(`A ${e.dist.toFixed(1)} km de tu casa${e.z ? `, en ${esc(e.z)}` : ""}.`);
     else if (e.z) r.push(`En ${esc(e.z)}.`);
@@ -439,7 +439,7 @@
       const destino = e.g ? `${e.g[0]},${e.g[1]}` : encodeURIComponent(e.n);
       const ruta = `https://www.google.com/maps/dir/?api=1${casa ? `&origin=${casa.lat},${casa.lon}` : ""}&destination=${destino}`;
       return `<li data-linea="${e.l}"><span class="lo-num">${i + 1}</span><div class="cm-item"><div class="cm-item-cab"><a href="/escuelas/${e.s}/">${esc(e.n)}</a><span class="lo-etq" data-tipo="${e.t}">${ETQ[e.t]}</span></div>
-        <p class="cm-datos">Aciertos 2024 · 2025 · 2026: <b>${e.a.join(" · ")}</b> · meta Tepo <b>${e.m}</b></p>
+        <p class="cm-datos">Aciertos 2024 · 2025 · 2026: <b>${e.a.join(" · ")}</b> · Tepo 🐰 recomienda <b>${e.m}</b></p>
         <ul class="cm-razones">${razones(e, A, area).map((t) => `<li>${t}</li>`).join("")}</ul>
         <span class="cm-links"><a class="cm-ficha" href="/escuelas/${e.s}/">Ver ficha de la escuela →</a><a class="te-ruta" href="${ruta}" target="_blank" rel="noopener">Cómo llegar ↗</a></span></div></li>`;
     }).join("") : `<li class="vacia">No encontramos escuelas con esos filtros. Amplía la distancia, activa la UNAM y el IPN o revisa sus aciertos.</li>`;
@@ -518,7 +518,7 @@
   function popup(e) {
     const d = casa ? `<span>A ${km(casa, e.g).toFixed(1)} km de tu casa</span>` : "";
     if (e.l === "sin") return `<div class="mp-pop"><small>${esc(e.tipo)} · sin examen</small><b>${esc(e.n)}</b>${e.ca ? `<span>${esc(e.ca)}</span>` : ""}<span>${esc(e.z ?? "")}</span>${d}<span class="mp-pop-links"><a href="${esc(e.url)}">Ver escuela</a><a href="${ruta(e, casa)}" target="_blank" rel="noopener">Cómo llegar ↗</a></span></div>`;
-    return `<div class="mp-pop"><small>${LINEA[e.l]}${e.l === "voca" && e.ar ? ` · ${AREA[e.ar] ?? esc(e.ar)}` : ""}</small><b>${esc(e.n)}</b><span>Aciertos 2026: <strong>${e.a[2]}</strong> · meta Tepo <strong>${e.m}</strong></span><span>${esc(e.z ?? "")}</span>${d}<span class="mp-pop-links"><a href="/escuelas/${e.s}/">Ver ficha</a><a href="${ruta(e, casa)}" target="_blank" rel="noopener">Cómo llegar ↗</a></span></div>`;
+    return `<div class="mp-pop"><small>${LINEA[e.l]}${e.l === "voca" && e.ar ? ` · ${AREA[e.ar] ?? esc(e.ar)}` : ""}</small><b>${esc(e.n)}</b><span>Aciertos 2026: <strong>${e.a[2]}</strong> · Tepo 🐰 recomienda <strong>${e.m}</strong></span><span>${esc(e.z ?? "")}</span>${d}<span class="mp-pop-links"><a href="/escuelas/${e.s}/">Ver ficha</a><a href="${ruta(e, casa)}" target="_blank" rel="noopener">Cómo llegar ↗</a></span></div>`;
   }
   function visibles() {
     const lineas = [...document.querySelectorAll(".mp-filtro input:checked")].map((i) => i.value);
@@ -539,7 +539,7 @@
     const dentro = cerca.filter((x) => x.d <= radio);
     const mostrar = (dentro.length ? dentro : cerca.slice(0, 3)).slice(0, 8);
     lista.innerHTML = (dentro.length ? "" : `<li class="vacia">No hay escuelas a menos de ${radio} km. Estas son las más cercanas:</li>`) + mostrar.map(({ e, d }) =>
-      `<li data-linea="${e.l}"><button type="button" data-ver="${e.s}"><b>${esc(e.c)}</b><span>${d.toFixed(1)} km · ${e.l === "sin" ? `${esc(e.tipo)} · sin examen` : `2026: ${e.a[2]} · meta ${e.m}`}</span></button><a class="mp-ficha" href="${esc(ficha(e))}">${e.l === "sin" ? "Ver escuela" : "Ver ficha"} →</a></li>`).join("");
+      `<li data-linea="${e.l}"><button type="button" data-ver="${e.s}"><b>${esc(e.c)}</b><span>${d.toFixed(1)} km · ${e.l === "sin" ? `${esc(e.tipo)} · sin examen` : `2026: ${e.a[2]} · Tepo 🐰 recomienda ${e.m}`}</span></button><a class="mp-ficha" href="${esc(ficha(e))}">${e.l === "sin" ? "Ver escuela" : "Ver ficha"} →</a></li>`).join("");
     if (casaCapa) casaCapa.circulo.setRadius(radio * 1000);
     return { dentro: dentro.length, cerca };
   }

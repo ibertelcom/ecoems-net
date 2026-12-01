@@ -325,7 +325,7 @@ const PAGINAS = [
       ["Una regla sencilla: compara aciertos escuela por escuela", `<p>Compara sus aciertos de hoy (por ejemplo, de un simulacro) con los <a href="/aciertos/">aciertos 2026 de cada escuela</a>:</p>
         <ul class="modalidades">
           <li><b>Hoy le faltan aciertos:</b> piden más aciertos de los que saca con lo que sabe hoy. Van primero, si de verdad las quiere.</li>
-          <li><b>Hoy justo le alcanza:</b> piden más o menos lo que lleva, con la meta Tepo (aciertos 2026 + ${MARGEN_TEPO}) como referencia.</li>
+          <li><b>Hoy justo le alcanza:</b> piden más o menos lo que lleva, con lo que Tepo 🐰 recomienda (aciertos 2026 + ${MARGEN_TEPO}) como referencia.</li>
           <li><b>Hoy le alcanza con margen:</b> piden varios aciertos menos. Van al final de las opciones con examen.</li></ul>
         <p>En la modalidad 3, después van las opciones sin examen, también en orden de preferencia.</p>
         <p><a class="boton" href="/armar-opciones/">Arma y ordena tus opciones</a></p>`],

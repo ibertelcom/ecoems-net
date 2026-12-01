@@ -35,7 +35,7 @@ function grafica(e) {
       return `<g class="g-barra${meta ? " g-meta" : ""}"><rect x="${x}" y="${y(v).toFixed(1)}" width="${ancho}" height="${(160 - y(v)).toFixed(1)}" rx="8"/><text class="g-valor" x="${x + ancho / 2}" y="${(y(v) - 9).toFixed(1)}" text-anchor="middle">${v}</text><text class="g-anio" x="${x + ancho / 2}" y="182" text-anchor="middle">${t}</text></g>`;
     })
     .join("");
-  return `<svg class="grafica" viewBox="0 0 400 192" role="img" aria-label="Aciertos ${del(e)}: ${e.a2024} en 2024, ${e.a2025} en 2025, ${e.a2026} en 2026 y meta Tepo de ${e.meta} para 2027"><line class="g-base" x1="10" y1="160" x2="390" y2="160"/>${barras}</svg>`;
+  return `<svg class="grafica" viewBox="0 0 400 192" role="img" aria-label="Aciertos ${del(e)}: ${e.a2024} en 2024, ${e.a2025} en 2025, ${e.a2026} en 2026 y Tepo recomienda ${e.meta} para 2027"><line class="g-base" x1="10" y1="160" x2="390" y2="160"/>${barras}</svg>`;
 }
 
 function preguntas(e, g) {
@@ -76,7 +76,7 @@ function pagina(e) {
     uso: `Escuela · ${e.doble}`,
   });
   const titulo = `${e.doble}: cuántos aciertos pide en el ECOEMS 2027 | ecoems.net`;
-  const descripcion = `${Art(e)} ${e.doble} pidió ${e.a2026} aciertos en 2026 (${e.a2025} en 2025). Meta Tepo 2027: ${e.meta}. Ubicación${e.linea === "voca" ? ", carreras técnicas" : ""} y escuelas con aciertos parecidos.`;
+  const descripcion = `${Art(e)} ${e.doble} pidió ${e.a2026} aciertos en 2026 (${e.a2025} en 2025). Tepo 🐰 recomienda ${e.meta} en 2027. Ubicación${e.linea === "voca" ? ", carreras técnicas" : ""} y escuelas con aciertos parecidos.`;
   const m = migas([["Inicio", "/"], ["Escuelas", "/escuelas/"], [g.titulo, HUB[e.linea]], [e.comun, ruta]]);
   const preg = preguntas(e, g);
   const mapa = e.direccion && e.direccionVerificada
@@ -93,7 +93,7 @@ ${cabeceraPagina({
   extra: `
     <div class="ficha">
       <div class="ficha-cifra"><span>Aciertos 2026</span><b>${e.a2026}</b><small>de ${PREGUNTAS_EXAMEN}</small></div>
-      <div class="ficha-cifra ficha-meta"><span>Meta Tepo 2027</span><b>${e.meta}</b><small>2026 + ${MARGEN_TEPO}</small></div>
+      <div class="ficha-cifra ficha-meta"><span>Tepo 🐰 recomienda</span><b>${e.meta}</b><small>2026 + ${MARGEN_TEPO}</small></div>
       <div class="ficha-cifra"><span>Lugar en ${g.titulo}</span><b>${e.lugarLinea}<i>/${e.totalLinea}</i></b><small>por aciertos 2026</small></div>
       <div class="ficha-cifra"><span>Ubicación</span><b class="ficha-texto">${e.alcaldia ?? "Por confirmar"}</b><small>${e.entidad === "CDMX" ? "Ciudad de México" : (e.entidad ?? "")}</small></div>
     </div>`,
@@ -104,7 +104,7 @@ ${cabeceraPagina({
     <div class="prosa">
       <h2 id="t-aciertos-escuela">Aciertos ${del(e)} en los últimos tres años</h2>
       <p>${Art(e)} ${e.doble} pidió <b>${e.a2026} aciertos en 2026</b>. Es el puntaje con el que entró el último alumno asignado; cualquiera con más aciertos que eligió esta escuela antes que otra también alcanzó lugar.</p>
-      <p>De 2024 a 2025 los aciertos ${c25.d === 0 ? "no cambiaron" : `fueron ${c25.texto} (${e.a2024} → ${e.a2025})`}, y de 2025 a 2026 ${c26.d === 0 ? "se quedaron igual" : `fueron ${c26.texto} (${e.a2025} → ${e.a2026})`}. Por eso conviene apuntar a la <b>meta Tepo de ${e.meta} aciertos</b> para el ECOEMS 2027, y no al número exacto del año pasado.</p>
+      <p>De 2024 a 2025 los aciertos ${c25.d === 0 ? "no cambiaron" : `fueron ${c25.texto} (${e.a2024} → ${e.a2025})`}, y de 2025 a 2026 ${c26.d === 0 ? "se quedaron igual" : `fueron ${c26.texto} (${e.a2025} → ${e.a2026})`}. Por eso <b>Tepo 🐰 te recomienda alcanzar mínimo ${e.meta} aciertos</b> en el ECOEMS 2027, y no al número exacto del año pasado.</p>
       <p>En todo el proceso, ${articulo(e)} ${e.comun} quedó en el <b>lugar ${e.lugar} de ${ESCUELAS.length}</b> escuelas de la UNAM y el IPN por aciertos pedidos. Revisa <a href="/aciertos/">cuántos aciertos pide cada escuela del ECOEMS</a>.</p>
     </div>
     <figure class="figura figura-grafica" data-linea="${e.linea}">${grafica(e)}<figcaption>Aciertos mínimos de asignación por año y meta sugerida para 2027.</figcaption></figure>

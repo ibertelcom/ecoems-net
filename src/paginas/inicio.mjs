@@ -36,8 +36,8 @@ export const PREGUNTAS = [
     `Depende de la escuela. En 2026 la ${RESUMEN.mayor.doble} pidió ${RESUMEN.mayor.a2026} aciertos, la más alta, y los CCH entre 85 y 97. No es un número fijo: es el puntaje del último alumno que alcanzó lugar ese año.`],
   ["¿Todas las escuelas piden examen?",
     "No. Solo las escuelas de la UNAM y del IPN asignan por examen. El resto de las opciones del proceso (COLBACH, CONALEP, DGETI, IEMS y otras) asignan sin examen, por el orden de opciones y los lugares disponibles."],
-  ["¿Qué es la meta Tepo?",
-    `Es la meta que sugerimos para 2027: los aciertos de 2026 de cada escuela más ${MARGEN_TEPO}. Los aciertos cambian un poco cada año; ir por arriba del último dato da más margen para quedar en las primeras opciones.`],
+  ["¿Qué recomienda Tepo 🐰?",
+    `Para 2027, Tepo 🐰 te recomienda alcanzar mínimo los aciertos de 2026 de cada escuela más ${MARGEN_TEPO}. Los aciertos cambian un poco cada año; ir por arriba del último dato da más margen para quedar en las primeras opciones.`],
   ["¿ecoems.net es la página oficial?",
     "No. Es una guía independiente para familias. El registro, las fechas y la asignación se hacen solo en miderechomilugar.gob.mx."],
 ];
@@ -107,7 +107,7 @@ function tablaAciertos() {
         <li class="barra">
           <a class="barra-nombre" href="/escuelas/${e.slug}/">${e.comun}${e.comun !== e.oficial ? ` <small>${e.oficial}</small>` : ""}</a>
           <span class="barra-pista" aria-hidden="true"><span class="barra-relleno" style="--v:${((e.a2026 / PREGUNTAS_EXAMEN) * 100).toFixed(1)}%"></span><span class="barra-meta" style="--m:${((e.meta / PREGUNTAS_EXAMEN) * 100).toFixed(1)}%"></span></span>
-          <span class="barra-cifra"><b>${e.a2026}</b><span class="barra-tepo" title="Meta Tepo 2027">meta ${e.meta}</span></span>
+          <span class="barra-cifra"><b>${e.a2026}</b><span class="barra-tepo" title="Tepo 🐰 recomienda para 2027">${e.meta}</span></span>
         </li>`,
           )
           .join("")}
@@ -120,13 +120,13 @@ function tablaAciertos() {
     <div class="aciertos-texto">
       <h2 id="t-aciertos">Cuántos aciertos pidió cada escuela en el ECOEMS 2026</h2>
       <p>Estos son los aciertos con los que entró el último alumno asignado a cada escuela de la UNAM y del IPN en 2026, de ${PREGUNTAS_EXAMEN} posibles. Es la mejor referencia para saber cuántos aciertos pide la prepa, el CCH o la vocacional que quiere tu hijo o hija.</p>
-      <p>La escuela más pedida fue la <a href="/escuelas/${RESUMEN.mayor.slug}/">${RESUMEN.mayor.doble}</a>, con ${RESUMEN.mayor.a2026} aciertos. La línea punteada marca la <b>meta Tepo 2027</b>: los aciertos de 2026 más ${MARGEN_TEPO}, para llegar con margen.</p>
+      <p>La escuela más pedida fue la <a href="/escuelas/${RESUMEN.mayor.slug}/">${RESUMEN.mayor.doble}</a>, con ${RESUMEN.mayor.a2026} aciertos. La línea punteada marca lo que <b>Tepo 🐰 recomienda para 2027</b>: los aciertos de 2026 más ${MARGEN_TEPO}, para llegar con margen.</p>
       <a class="enlace-fuerte" href="/aciertos/">Ver la tabla 2024, 2025 y 2026 de las ${ESCUELAS.length} escuelas ${icono("flecha", "ico")}</a>
     </div>
     <div class="aciertos-tabla">
       <div class="pestanas" role="tablist" aria-label="Tipo de escuela">${pestanas}</div>
       ${paneles}
-      <p class="leyenda"><span class="leyenda-barra"></span>Aciertos 2026 <span class="leyenda-meta"></span>Meta Tepo 2027</p>
+      <p class="leyenda"><span class="leyenda-barra"></span>Aciertos 2026 <span class="leyenda-meta"></span>Tepo 🐰 recomienda 2027</p>
     </div>
   </div>
 </section>`;

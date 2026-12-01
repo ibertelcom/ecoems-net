@@ -40,7 +40,7 @@ function tabla(escuelas, conFiltro) {
         <th scope="col"><button type="button" data-col="2">2025</button></th>
         <th scope="col" aria-sort="descending"><button type="button" data-col="3">2026</button></th>
         <th scope="col"><button type="button" data-col="4">Cambio</button></th>
-        <th scope="col"><button type="button" data-col="5">Meta Tepo 2027</button></th>
+        <th scope="col"><button type="button" data-col="5">Tepo 🐰 recomienda 2027</button></th>
         <th scope="col">Alcaldía o municipio</th>
       </tr></thead>
       <tbody>${[...escuelas].sort((a, b) => b.a2026 - a.a2026).map(filaTabla).join("")}</tbody>
@@ -62,7 +62,7 @@ function dataset(ruta, nombre, descripcion) {
     creator: { "@type": "Organization", name: "ecoems.net", url: SITIO.dominio },
     license: "https://creativecommons.org/licenses/by/4.0/",
     isAccessibleForFree: true,
-    variableMeasured: ["Aciertos mínimos de asignación 2024", "Aciertos mínimos de asignación 2025", "Aciertos mínimos de asignación 2026", "Meta Tepo 2027"],
+    variableMeasured: ["Aciertos mínimos de asignación 2024", "Aciertos mínimos de asignación 2025", "Aciertos mínimos de asignación 2026", "Tepo recomienda 2027"],
   };
 }
 
@@ -89,7 +89,7 @@ function paginaAciertos() {
     ["¿Qué significan los aciertos de cada escuela?",
       "Son los aciertos del último alumno que alcanzó lugar en esa escuela. No es una calificación mínima fija: depende de cuántos aspirantes la eligieron y de cuántos lugares había ese año."],
     ["¿Cuántos aciertos piden las prepas en 2027?",
-      `Todavía no se sabe: se conocen hasta los resultados de agosto de 2027. Como referencia sugerimos la meta Tepo, que son los aciertos de 2026 más ${MARGEN_TEPO}.`],
+      `Todavía no se sabe: se conocen hasta los resultados de agosto de 2027. Como referencia, Tepo 🐰 recomienda los aciertos de 2026 más ${MARGEN_TEPO}.`],
     ["¿De dónde salen estos datos?",
       "De los resultados oficiales del proceso de asignación: COMIPEMS hasta 2024 y Mi Derecho, Mi Lugar desde 2025. Los revisamos cada año cuando se publican."],
   ];
@@ -98,7 +98,7 @@ ${cabeceraPagina({
   img: "aciertos-por-escuela-ecoems",
   migasHtml: m.html,
   h1: "Cuántos aciertos pide cada escuela en el ECOEMS 2027",
-  lead: `Tabla con los aciertos de 2024, 2025 y 2026 de las ${ESCUELAS.length} prepas, CCH y vocacionales de la UNAM y el IPN, y la meta Tepo sugerida para el ECOEMS 2027. Ordénala por año o filtra por tipo de escuela.`,
+  lead: `Tabla con los aciertos de 2024, 2025 y 2026 de las ${ESCUELAS.length} prepas, CCH y vocacionales de la UNAM y el IPN, y lo que Tepo 🐰 recomienda para el ECOEMS 2027. Ordénala por año o filtra por tipo de escuela.`,
 })}
 <section class="seccion seccion-tabla" aria-labelledby="t-tabla">
   <div class="contenedor">
@@ -115,7 +115,7 @@ ${cabeceraPagina({
       <p>El examen ECOEMS tiene ${PREGUNTAS_EXAMEN} preguntas. Con los aciertos de cada aspirante se arma una lista de mayor a menor, y los lugares de cada escuela se asignan en ese orden, respetando las opciones que cada uno puso en su registro.</p>
       <p>Por eso los <b>puntajes del ECOEMS</b> de cada escuela son el resultado de la demanda de ese año. Una prepa muy pedida, como la ${RESUMEN.mayor.doble}, sube; una con más lugares o menos demanda, baja.</p>
       <h3>Qué meta conviene para 2027</h3>
-      <p>Sugerimos la <b>meta Tepo</b>: los aciertos de 2026 más ${MARGEN_TEPO}. De un año a otro casi todas las escuelas se movieron entre 0 y 6 aciertos; ir un poco arriba del último dato reduce el riesgo de quedar fuera por poco.</p>
+      <p><b>Tepo 🐰 recomienda</b> los aciertos de 2026 más ${MARGEN_TEPO}. De un año a otro casi todas las escuelas se movieron entre 0 y 6 aciertos; ir un poco arriba del último dato reduce el riesgo de quedar fuera por poco.</p>
       <p>Si quieres ver a cuántos aciertos llega tu hijo o hija con lo que sabe hoy, usa la <a href="/calculadora/">calculadora de aciertos</a> o empieza por uno de los caminos de abajo.</p>
     </div>
     <div class="resumen-lineas">
@@ -187,7 +187,7 @@ function paginaHub(g) {
   const v = g.escuelas.map((e) => e.a2026);
   const mayor = g.escuelas.reduce((a, b) => (b.a2026 > a.a2026 ? b : a));
   const menor = g.escuelas.reduce((a, b) => (b.a2026 < a.a2026 ? b : a));
-  const descripcion = `${g.titulo}: aciertos 2024–2026 de ${g.escuelas.length} planteles (de ${Math.min(...v)} a ${Math.max(...v)} en 2026), ubicación y meta Tepo para el ECOEMS 2027.`;
+  const descripcion = `${g.titulo}: aciertos 2024–2026 de ${g.escuelas.length} planteles (de ${Math.min(...v)} a ${Math.max(...v)} en 2026), ubicación y lo que Tepo recomienda para el ECOEMS 2027.`;
   const img = registrar(h.img[0], {
     archivo: `${h.img[0]}.webp`, ancho: 1600, alto: 900, alt: h.img[1], title: h.img[2], descripcion: h.img[3],
     prompt: `Fotografía realista panorámica 16:9. ${h.img[3]} Ciudad de México, luz de mañana. Sin texto legible, sin escudos ni logotipos, sin fechas ni años.`,
@@ -208,7 +208,7 @@ function paginaHub(g) {
     [`¿Cuántos aciertos piden ${g.clave === "voca" ? "las vocacionales del IPN" : g.clave === "cch" ? "los CCH" : "las prepas de la UNAM"}?`,
       `En 2026 pidieron de ${Math.min(...v)} a ${Math.max(...v)} aciertos. La más alta fue ${mayor.doble}, con ${mayor.a2026}, y la más baja ${menor.doble}, con ${menor.a2026}.`],
     [`¿Cuál es ${g.clave === "cch" ? "el CCH" : "la escuela"} más ${g.clave === "voca" ? "pedida del IPN" : "pedida"}?`,
-      `Por aciertos, ${mayor.doble}: en 2026 pidió ${mayor.a2026} de ${PREGUNTAS_EXAMEN}. Su meta Tepo para 2027 es ${mayor.meta}.`],
+      `Por aciertos, ${mayor.doble}: en 2026 pidió ${mayor.a2026} de ${PREGUNTAS_EXAMEN}. Para 2027, Tepo 🐰 te recomienda alcanzar mínimo ${mayor.meta}.`],
     ["¿Se puede entrar sin examen?",
       `No. Las escuelas ${g.clave === "voca" ? "del IPN" : "de la UNAM"} asignan lugar solo por aciertos en el ECOEMS. Hay que registrarse en la modalidad 2 o 3 de Mi Derecho, Mi Lugar.`],
   ];

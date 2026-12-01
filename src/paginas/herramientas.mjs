@@ -48,7 +48,7 @@ function calculadora() {
     migas: migas([["Inicio", "/"], ["Herramientas", "/calculadora/"], ["Calculadora de aciertos", ruta]].filter((_, i) => i !== 1)),
   };
   const faq = [
-    ["¿Cómo funciona la calculadora de aciertos?", `Compara los aciertos que escribes con los aciertos 2026 de cada escuela y con la meta Tepo (2026 + ${MARGEN_TEPO}). Si llega a la meta, con lo que sabe hoy esa escuela le alcanza con margen; si queda entre los aciertos 2026 y la meta, hoy justo le alcanza; si queda abajo, todavía le faltan aciertos (le falta prepararse más).`],
+    ["¿Cómo funciona la calculadora de aciertos?", `Compara los aciertos que escribes con los aciertos 2026 de cada escuela y con lo que Tepo 🐰 recomienda (2026 + ${MARGEN_TEPO}). Si llega a lo que recomienda Tepo, con lo que sabe hoy esa escuela le alcanza con margen; si queda entre los aciertos 2026 y la meta, hoy justo le alcanza; si queda abajo, todavía le faltan aciertos (le falta prepararse más).`],
     ["¿Es una garantía de lugar?", "No. Los aciertos de cada escuela cambian cada año y el examen real puede salir distinto a un simulacro. Úsala como referencia para estudiar y ordenar opciones."],
     ["¿De dónde saco sus aciertos?", "De un simulacro completo reciente. Si el simulacro tiene menos de 128 preguntas, la calculadora puede convertir el resultado a la escala de 128."],
   ];
@@ -70,7 +70,7 @@ ${cabeceraPagina({ img: "herramienta-calculadora-aciertos", migasHtml: d.migas.h
       <div class="calc-resumen" id="calc-resumen" aria-live="polite"></div>
     </form>
     <div class="calc-grupos">
-      <div class="calc-grupo" data-tipo="alcanza"><h2>${icono("sin_examen", "ico")}Hoy le alcanza con margen</h2><p>Con lo que sabe ahora llega a la meta Tepo 2027 o más.</p><ul id="lista-alcanza"></ul></div>
+      <div class="calc-grupo" data-tipo="alcanza"><h2>${icono("sin_examen", "ico")}Hoy le alcanza con margen</h2><p>Con lo que sabe ahora llega a lo que Tepo 🐰 recomienda o más.</p><ul id="lista-alcanza"></ul></div>
       <div class="calc-grupo" data-tipo="orilla"><h2>${icono("aviso", "ico")}Hoy justo le alcanza</h2><p>Con lo que sabe ahora llega a los aciertos de 2026, pero no a la meta.</p><ul id="lista-orilla"></ul></div>
       <div class="calc-grupo" data-tipo="reto"><h2>${icono("aciertos", "ico")}Hoy le faltan aciertos</h2><p>Necesita prepararse más para llegar.</p><ul id="lista-reto"></ul></div>
     </div>
@@ -167,7 +167,7 @@ ${cabeceraPagina({ img: "prepas-cerca-de-mi-mapa", migasHtml: d.migas.html, h1: 
       <p class="calc-ayuda" id="cm-aviso-accion" aria-live="polite"></p>
     </div>
   </div>
-  <div class="contenedor"><p class="nota-tabla">${icono("aviso", "ico")}<span>Es una guía para planear, no una garantía de lugar. Usa los aciertos mínimos de asignación 2026 y la meta Tepo (2026 + ${MARGEN_TEPO}). Distancias aproximadas en línea recta; códigos postales con datos de <a href="https://www.geonames.org/" rel="noopener" target="_blank">GeoNames</a> y ubicación de planteles de <a href="https://www.openstreetmap.org/" rel="noopener" target="_blank">OpenStreetMap</a>. El registro oficial se hace solo en <a href="https://www.miderechomilugar.gob.mx/" rel="noopener" target="_blank">miderechomilugar.gob.mx</a>.</span></p></div>
+  <div class="contenedor"><p class="nota-tabla">${icono("aviso", "ico")}<span>Es una guía para planear, no una garantía de lugar. Usa los aciertos mínimos de asignación 2026 y lo que Tepo 🐰 recomienda (2026 + ${MARGEN_TEPO}). Distancias aproximadas en línea recta; códigos postales con datos de <a href="https://www.geonames.org/" rel="noopener" target="_blank">GeoNames</a> y ubicación de planteles de <a href="https://www.openstreetmap.org/" rel="noopener" target="_blank">OpenStreetMap</a>. El registro oficial se hace solo en <a href="https://www.miderechomilugar.gob.mx/" rel="noopener" target="_blank">miderechomilugar.gob.mx</a>.</span></p></div>
 </section>
 
 <section class="seccion" aria-labelledby="t-unam-ipn">
@@ -183,8 +183,8 @@ ${cabeceraPagina({ img: "prepas-cerca-de-mi-mapa", migasHtml: d.migas.html, h1: 
     <h3>Cómo arma la lista esta herramienta</h3>
     <ul>
       <li><b>Hoy le faltan aciertos:</b> con lo que sabe ahora le faltan hasta 8 aciertos para lo que pidió la escuela en 2026.</li>
-      <li><b>Hoy justo le alcanza:</b> con lo que sabe ahora llega a los aciertos de 2026, pero todavía no a la meta Tepo.</li>
-      <li><b>Hoy le alcanza con margen:</b> con lo que sabe ahora llega a la meta Tepo (aciertos 2026 + ${MARGEN_TEPO}) o más.</li>
+      <li><b>Hoy justo le alcanza:</b> con lo que sabe ahora llega a los aciertos de 2026, pero todavía no a lo que Tepo 🐰 recomienda.</li>
+      <li><b>Hoy le alcanza con margen:</b> con lo que sabe ahora llega a lo que Tepo 🐰 recomienda (aciertos 2026 + ${MARGEN_TEPO}) o más.</li>
     </ul>
     <p>Respeta el límite de hasta 5 escuelas de la UNAM y 5 del IPN, descarta las que quedan fuera de la distancia que elegiste y ordena la lista de la más pedida a la menos pedida, que es como conviene registrarla. Luego puedes moverla a tu gusto en <a href="/armar-opciones/">Armar mis opciones</a> o revisar cada escuela en la <a href="/aciertos/">tabla de aciertos</a>.</p>
   </div>
