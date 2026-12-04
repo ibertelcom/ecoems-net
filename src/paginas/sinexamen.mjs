@@ -75,7 +75,8 @@ function ficha(p) {
   const padre = p.padre ? PLANTELES.find((x) => x.slug === p.padre) : null;
   // Title con la forma en que la gente lo busca: «Preparatoria Oficial 110 (EPO 110)», «Colegio de Bachilleres Plantel 4 (Bacho 4)».
   const munCorto = { "Valle de Chalco Solidaridad": "Valle de Chalco", "Cuautitlán Izcalli": "Cuautitlán Izcalli", "La Paz": "La Paz" }[p.municipio] ?? p.municipio.replace(/ de (Morelos|Zaragoza|Berriozábal|Juárez|Baz)$/, "");
-  const nTitulo = p.sis === "epo" && !p.modulo ? `${p.comun}${alias && !alias.includes("Anexa") ? ` (${alias})` : ""}, ${munCorto}` : `${nombre}${alias ? ` (${alias})` : ""}`;
+  // Bachilleres: la gente busca «bacho N», así que el title empieza con el alias (prueba OK de Victor, 4-dic-2026; medir 14 días).
+  const nTitulo = p.sis === "bachilleres" && alias ? `${alias} · ${nombre}` : p.sis === "epo" && !p.modulo ? `${p.comun}${alias && !alias.includes("Anexa") ? ` (${alias})` : ""}, ${munCorto}` : `${nombre}${alias ? ` (${alias})` : ""}`;
   const titulo = `${nTitulo}: ${tecnica ? "carreras, " : ""}dirección y cómo entrar${p.sis === "epo" ? "" : " sin examen"} | ecoems.net`;
   const descripcion = `${nombre}${alias ? ` (${alias})` : ""} en ${p.municipio}: ${tecnica ? `${pl(p.esp.length, "carrera técnica", "carreras técnicas")} (${p.esp.slice(0, 3).map((e) => e.nombre).join(", ")})` : TIPO[s.tipo]}, dirección, mapa y cómo elegirlo sin examen en Mi Derecho, Mi Lugar.`;
   const m = migas([["Inicio", "/"], ["Escuelas", "/escuelas/"], [s.corto, s.ruta], [quien, ruta]]);

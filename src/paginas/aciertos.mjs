@@ -201,9 +201,24 @@ function paginaHub(g) {
     cch: [["¿Cuántos CCH hay en la Ciudad de México?", `La UNAM tiene ${g.escuelas.length} CCH: ${cdmxN} en la Ciudad de México y 1 en Naucalpan, Estado de México. Son ${nombres(g.escuelas)}.`],
       ["¿Cuál es el mejor CCH?", `Los ${g.escuelas.length} CCH tienen el mismo plan de estudios y el mismo pase reglamentado a la UNAM. El más pedido por aciertos es ${mayor.doble} (${mayor.a2026} en 2026) y el que pidió menos fue ${menor.doble} (${menor.a2026}). El mejor para tu hijo es el que le queda cerca y le alcanza con lo que sabe hoy.`]],
     voca: [["¿Cuántas vocacionales tiene el IPN?", `El IPN tiene ${g.escuelas.length} escuelas de nivel medio superior en el ECOEMS: los CECyT (vocacionales) y el CET 1. Cada una pertenece a un área: Físico-Matemáticas, Médico-Biológicas o Sociales y Administrativas.`],
-      ["¿Cuál es la mejor vocacional del IPN?", `Por aciertos, la más pedida es ${mayor.doble} (${mayor.a2026} en 2026). Pero conviene elegir por el área y la carrera técnica que quiere estudiar, y por la distancia: compáralas en el <a href="/comparador/">comparador de escuelas</a>.`]],
+      ["¿Cuáles son las mejores vocacionales del IPN?", `Por aciertos, la más pedida es ${mayor.doble} (${mayor.a2026} en 2026). Pero conviene elegir por el área y la carrera técnica que quiere estudiar, y por la distancia: compáralas en el <a href="/comparador/">comparador de escuelas</a>.`]],
+  };
+  const enCdmx = g.escuelas.filter((e) => !/Naucalpan|Edomex|Estado de México/i.test(e.alcaldia ?? "")).length;
+  const lista = (l) => [...l].sort((a, b) => b.a2026 - a.a2026).map((e) => `<a href="/escuelas/${e.slug}/">${e.comun}</a> ${e.a2026}`).join(", ");
+  // Respuesta directa (regla RC-T1, OK de Victor 4-dic-2026): la consulta con más impresiones de cada hub en GSC.
+  const RESPUESTA = {
+    enp: `en el ECOEMS 2026 las ${g.escuelas.length} prepas de la UNAM (Escuela Nacional Preparatoria) pidieron de <b>${Math.min(...v)} a ${Math.max(...v)} aciertos de ${PREGUNTAS_EXAMEN}</b>. La más pedida fue ${mayor.doble}, con ${mayor.a2026}, y la que menos, ${menor.doble}, con ${menor.a2026}. Para el examen 2027, Tepo 🐰 te recomienda sacar al menos ${MARGEN_TEPO} aciertos más de los que pidió la prepa que quieres.`,
+    voca: `en el ECOEMS 2026 las ${g.escuelas.length} escuelas del IPN (los CECyT o «Vocas» y el CET 1) pidieron de <b>${Math.min(...v)} a ${Math.max(...v)} aciertos de ${PREGUNTAS_EXAMEN}</b>. La más pedida fue ${mayor.doble}, con ${mayor.a2026}, y la que menos, ${menor.doble}, con ${menor.a2026}. Para el examen 2027, Tepo 🐰 te recomienda sacar al menos ${MARGEN_TEPO} aciertos más de los que pidió la Voca que quieres.`,
+  };
+  // Preguntas reales de Search Console (90 días al 4-dic-2026) que la página aún no respondía.
+  const REALES = {
+    enp: [["¿Cuántos aciertos pide cada prepa de la UNAM?", `En el ECOEMS 2026: ${lista(g.escuelas)}. Cada ficha trae los aciertos de 2024 y 2025 y lo que Tepo 🐰 recomienda para 2027.`],
+      ["¿Cuántas ENP hay y dónde están?", `Hay ${g.escuelas.length} Escuelas Nacionales Preparatorias (ENP), todas en la Ciudad de México: ${g.escuelas.map((e) => `${e.comun} en ${e.alcaldia}`).join(", ")}.`]],
+    voca: [["¿Cuántos aciertos pide cada vocacional del IPN?", `En el ECOEMS 2026: ${lista(g.escuelas)}. Cada ficha trae los aciertos de 2024 y 2025, el área y sus carreras técnicas.`],
+      ["¿Cuántas vocacionales hay en la CDMX?", `${enCdmx} de las ${g.escuelas.length} escuelas de nivel medio superior del IPN que participan en el ECOEMS están en la Ciudad de México${enCdmx < g.escuelas.length ? "; las demás, en el Estado de México" : ""}.`]],
   };
   const preg = [
+    ...(REALES[g.clave] ?? []),
     ...CUANTAS[g.clave],
     [`¿Cuántos aciertos piden ${g.clave === "voca" ? "las vocacionales del IPN" : g.clave === "cch" ? "los CCH" : "las prepas de la UNAM"}?`,
       `En 2026 pidieron de ${Math.min(...v)} a ${Math.max(...v)} aciertos. La más alta fue ${mayor.doble}, con ${mayor.a2026}, y la más baja ${menor.doble}, con ${menor.a2026}.`],
@@ -214,6 +229,14 @@ function paginaHub(g) {
   ];
   const cuerpo = `
 ${cabeceraPagina({ migasHtml: m.html, linea: g.clave, h1: h.h1, lead: h.lead, img })}
+${RESPUESTA[g.clave] ? `<section class="seccion seccion-respuesta" aria-label="Respuesta rápida">
+  <div class="contenedor contenedor-angosto">
+    <div class="respuesta-rapida">
+      <p><strong>Respuesta rápida:</strong> ${RESPUESTA[g.clave]}</p>
+      <p class="respuesta-fuente">Fuente: Gaceta Electrónica de Resultados 2026 de <a href="https://www.miderechomilugar.gob.mx/" target="_blank" rel="noopener">Mi Derecho, Mi Lugar</a> (aciertos mínimos de asignación) · Actualizado: 4 de diciembre de 2026</p>
+    </div>
+  </div>
+</section>` : ""}
 <section class="seccion" aria-labelledby="t-planteles">
   <div class="contenedor">
     <div class="encabezado-seccion">
@@ -226,7 +249,7 @@ ${cabeceraPagina({ migasHtml: m.html, linea: g.clave, h1: h.h1, lead: h.lead, im
         <span class="te-linea">${e.alcaldia ?? ""}</span>
         <b><a class="te-enlace" href="/escuelas/${e.slug}/">${e.doble}</a></b>
         ${e.honorifico ? `<span class="te-hon">${e.honorifico.replace(/^[^"]*"/, "“").replace(/"$/, "”")}</span>` : ""}
-        <span class="te-cifras"><span><i>2024</i>${e.a2024}</span><span><i>2025</i>${e.a2025}</span><span><i>2026</i>${e.a2026}</span><span class="te-meta"><i>Meta</i>${e.meta}</span></span>
+        <span class="te-cifras"><span><i>2024</i>${e.a2024}</span><span><i>2025</i>${e.a2025}</span><span><i>2026</i>${e.a2026}</span><span class="te-meta"><i>Tepo 🐰</i>${e.meta}</span></span>
         ${e.area ? `<span class="te-lugar">${e.area}</span>` : ""}
       </div></li>`).join("")}
     </ul>
@@ -281,7 +304,7 @@ ${cabeceraPagina({
         <li data-buscar="${[e.comun, e.oficial, e.honorifico ?? "", e.alcaldia ?? ""].join(" ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()}"><div class="tarjeta-escuela tarjeta-enlace" data-linea="${e.linea}">
           <span class="te-linea">${e.alcaldia ?? ""}</span>
           <b><a class="te-enlace" href="/escuelas/${e.slug}/">${e.doble}</a></b>
-          <span class="te-cifras"><span><i>2026</i>${e.a2026}</span><span class="te-meta"><i>Meta</i>${e.meta}</span></span>
+          <span class="te-cifras"><span><i>2026</i>${e.a2026}</span><span class="te-meta"><i>Tepo 🐰</i>${e.meta}</span></span>
         </div></li>`).join("")}
       </ul>
     </div>`).join("")}

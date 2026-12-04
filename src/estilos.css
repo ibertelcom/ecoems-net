@@ -991,3 +991,8 @@ li[id]:target .tarjeta-escuela { border-color: var(--verde); box-shadow: 0 0 0 3
 .aviso-conv-boton { justify-self: start; display: inline-flex; gap: 8px; align-items: center; background: #FFD23F; color: #2B1D00 !important; font-weight: 800; border-radius: 999px; padding: 10px 18px; min-height: 44px; text-decoration: none; box-shadow: 0 3px 0 #B88A00; }
 .aviso-conv-boton:hover, .aviso-conv-boton:focus-visible { background: #FFDD66; }
 .aviso-conv small { color: var(--suave); }
+/* Respuesta rápida (regla RC-T1): primer bloque del contenido, sin JS ni imágenes. */
+.seccion-respuesta { padding-top: 24px; padding-bottom: 0; }
+.respuesta-rapida { border-left: 4px solid var(--verde, #1a7f5a); background: var(--superficie-2, #f2f8f5); padding: 14px 18px; border-radius: 6px; }
+.respuesta-rapida p { margin: 0 0 8px; }
+.respuesta-rapida .respuesta-fuente { margin: 0; font-size: .85em; color: var(--suave); }
