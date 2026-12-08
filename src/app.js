@@ -908,3 +908,22 @@
     }
   });
 })();
+
+// Videos de YouTube: miniatura local y el reproductor (youtube-nocookie) se carga solo al hacer clic.
+(() => {
+  document.querySelectorAll(".video-yt").forEach((caja) => {
+    const btn = caja.querySelector(".video-yt-btn");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const id = caja.dataset.id;
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.title = btn.getAttribute("aria-label").replace(/^Reproducir el video: /, "");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true;
+      f.loading = "lazy";
+      caja.replaceChildren(f);
+      try { window.gtag && gtag("event", "video_play", { video_id: id, video_serie: "ecoems-paso-a-paso", video_numero: Number(caja.dataset.n), pagina: location.pathname }); } catch (e) {}
+    });
+  });
+})();

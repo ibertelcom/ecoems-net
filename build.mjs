@@ -7,6 +7,7 @@ import { documento, SITIO } from "./src/plantilla.mjs";
 import { IMAGENES } from "./src/imagenes.mjs";
 import { promptsImagenes } from "./src/prompts-imagenes.mjs";
 import { relacionadas } from "./src/relacionadas.mjs";
+import { bloqueVideo, videoLd } from "./src/videos.mjs";
 import * as inicio from "./src/paginas/inicio.mjs";
 import * as aciertos from "./src/paginas/aciertos.mjs";
 import * as escuela from "./src/paginas/escuela.mjs";
@@ -55,7 +56,7 @@ for (const p of PAGINAS) {
   const rel = relacionadas(p.META.ruta);
   const crudo = p.cuerpo();
   const iFaq = crudo.indexOf('<section class="seccion seccion-faq"');
-  const extra = compartir(p.META.ruta, p.META.titulo) + (rel || "");
+  const extra = bloqueVideo(p.META.ruta) + compartir(p.META.ruta, p.META.titulo) + (rel || "");
   const cuerpoHtml = !extra ? crudo : iFaq >= 0 ? crudo.slice(0, iFaq) + extra + "\n" + crudo.slice(iFaq) : crudo + extra;
   // Imagen para compartir (Open Graph): la del hero de la página si ya existe su versión JPG.
   const heroM = /class="cabecera-fig"><img [^>]*src="\/img\/([^"]+)\.webp"/.exec(cuerpoHtml) ?? (p.META.ruta === "/" ? [null, "portada-papa-e-hija-revisan-aciertos"] : null);
@@ -65,7 +66,7 @@ for (const p of PAGINAS) {
     const ant = lastmodPrev[p.META.ruta];
     lastmod[p.META.ruta] = ant && ant.h === h ? ant : { h, iso: HOY_MX };
   }
-  const comun = { titulo: p.META.titulo, descripcion: p.META.descripcion, ruta: p.META.ruta, cuerpo: cuerpoHtml, jsonld: p.jsonld(), seccion: p.seccion, og };
+  const comun = { titulo: p.META.titulo, descripcion: p.META.descripcion, ruta: p.META.ruta, cuerpo: cuerpoHtml, jsonld: [...p.jsonld(), ...videoLd(p.META.ruta)], seccion: p.seccion, og };
   const destino = p.META.ruta === "/" ? "dist/index.html" : `dist${p.META.ruta}index.html`;
   mkdirSync(destino.replace(/index\.html$/, ""), { recursive: true });
   const html = documento({ ...comun, css: { href: `/estilos.css?v=${ver}` }, js: { src: `/app.js?v=${ver}` } });

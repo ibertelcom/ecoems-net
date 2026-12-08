@@ -1,0 +1,63 @@
+// Serie de YouTube «El ECOEMS paso a paso» (canal ECOEMS app). Regla de Victor (30-nov-2026):
+// nunca iframe directo; miniatura local + botón, y el reproductor youtube-nocookie se carga al hacer clic.
+// La tabla «Publicados» del doc claude/ecoems-net-videos-youtube-serie-ecoems-paso-a-paso-2026-12-01.md manda.
+import { SITIO } from "./plantilla.mjs";
+
+// ruta → video. fecha = publicación en YouTube (hora CDMX).
+export const VIDEOS = {
+  "/que-es-ecoems/": { n: 1, id: "yDJoHatY6mg", dur: "PT3M47S", fecha: "2026-12-02T19:00:00-06:00",
+    titulo: "¿Qué es el ECOEMS y cómo funciona Mi Derecho, Mi Lugar? Guía completa para papás",
+    desc: "Tepo 🐰 explica el proceso completo para entrar a la prepa pública en la CDMX y el Edomex: qué es Mi Derecho, Mi Lugar, qué es el examen ECOEMS, qué escuelas piden examen y cuáles no, los 6 pasos del proceso y los 3 errores más comunes de las familias." },
+  "/modalidades/": { n: 2, id: "B7ujhpdOjTA", dur: "PT2M52S", fecha: "2026-12-02T19:00:00-06:00",
+    titulo: "Modalidad 1, 2 o 3 en Mi Derecho, Mi Lugar: ¿cuál conviene a tu hijo?",
+    desc: "Las tres modalidades del registro de Mi Derecho, Mi Lugar explicadas: cuántas opciones se eligen en cada una, qué pasa si no alcanza lugar en la UNAM o el IPN y cuál conviene según lo que quiere tu hijo." },
+  "/aciertos/": { n: 3, id: "YzJG1DpUqvY", dur: "PT2M43S", fecha: "2026-12-02T19:00:00-06:00",
+    titulo: "¿Cuántos aciertos pide cada prepa, CCH y Voca en el ECOEMS? Tabla UNAM e IPN explicada",
+    desc: "Cómo se forman los aciertos que pide cada escuela de la UNAM y del IPN, cómo leer la tabla de aciertos de ecoems.net y cuántos aciertos recomienda sacar Tepo 🐰 para tener margen." },
+  "/calculadora/": { n: 4, id: "B_kuvSITBuI", dur: "PT2M31S", fecha: "2026-12-04T19:00:00-06:00",
+    titulo: "¿A qué prepa le alcanza a tu hijo con lo que sabe hoy? Calculadora de aciertos ECOEMS",
+    desc: "Cómo usar la calculadora de aciertos de ecoems.net: de dónde sacar sus aciertos, cómo se reacomodan las 31 escuelas de la UNAM y el IPN y cómo leer los grupos «le alcanza con margen», «justo le alcanza» y «le faltan aciertos»." },
+  "/prepas-cerca-de-mi/": { n: 5, id: "oC91s8mVLgg", dur: "PT2M38S", fecha: "2026-12-07T19:15:00-06:00",
+    titulo: "Preparatorias cerca de mí: prepas, CCH, Vocas y escuelas sin examen por código postal",
+    desc: "Paso a paso de Prepas cerca de mí en ecoems.net: las 4 preguntas, cómo leer la lista por distancia y aciertos, las escuelas sin examen cerca de tu casa y cómo pasar la lista a tus opciones." },
+};
+
+const miniatura = (v) => `/img/videos/serie-ecoems-${String(v.n).padStart(2, "0")}.webp`;
+
+export function bloqueVideo(ruta) {
+  const v = VIDEOS[ruta];
+  if (!v) return "";
+  return `
+<section class="seccion seccion-video" aria-labelledby="t-video">
+  <div class="contenedor contenedor-angosto">
+    <h2 id="t-video">Te lo explica Tepo 🐰 en video</h2>
+    <div class="video-yt" data-id="${v.id}" data-n="${v.n}">
+      <button type="button" class="video-yt-btn" aria-label="Reproducir el video: ${v.titulo}">
+        <img src="${miniatura(v)}" alt="${v.titulo} (video ${v.n} de la serie El ECOEMS paso a paso)" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="video-yt-play" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="video-yt-nota">Video ${v.n} de la serie «El ECOEMS paso a paso» del canal ECOEMS app (<a href="https://www.youtube.com/watch?v=${v.id}" rel="noopener" target="_blank">verlo en YouTube</a>). El video carga solo cuando lo reproduces. ecoems.net y ECOEMS.app no son sitios oficiales; el registro se hace solo en miderechomilugar.gob.mx.</p>
+  </div>
+</section>
+`;
+}
+
+export function videoLd(ruta) {
+  const v = VIDEOS[ruta];
+  if (!v) return [];
+  return [{
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: v.titulo,
+    description: v.desc,
+    thumbnailUrl: [`${SITIO.dominio}${miniatura(v)}`],
+    uploadDate: v.fecha,
+    duration: v.dur,
+    embedUrl: `https://www.youtube.com/embed/${v.id}`,
+    url: `https://www.youtube.com/watch?v=${v.id}`,
+    inLanguage: "es-MX",
+    isPartOf: { "@type": "CreativeWorkSeries", name: "El ECOEMS paso a paso" },
+    publisher: { "@type": "Organization", name: "ECOEMS app", url: "https://ecoems.app/" },
+  }];
+}
