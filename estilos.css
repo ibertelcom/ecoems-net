@@ -900,3 +900,12 @@ background: radial-gradient(closest-side, rgba(255, 255, 255, .10), rgba(255, 25
 .respuesta-rapida { border-left: 4px solid var(--verde, #1a7f5a); background: var(--superficie-2, #f2f8f5); padding: 14px 18px; border-radius: 6px; }
 .respuesta-rapida p { margin: 0 0 8px; }
 .respuesta-rapida .respuesta-fuente { margin: 0; font-size: .85em; color: var(--suave); }
+.video-yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#3d0b20;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.video-yt-btn{all:unset;display:block;width:100%;height:100%;cursor:pointer;position:relative}
+.video-yt-btn img{display:block;width:100%;height:100%;object-fit:cover}
+.video-yt-play{position:absolute;left:32%;top:63%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:#d00;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s}
+.video-yt-play::after{content:"";position:absolute;left:30px;top:15px;border-style:solid;border-width:12px 0 12px 21px;border-color:transparent transparent transparent #fff}
+.video-yt-btn:hover .video-yt-play,.video-yt-btn:focus-visible .video-yt-play{transform:scale(1.08)}
+.video-yt-btn:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+.video-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-yt-nota{font-size:.9rem;opacity:.85;margin-top:.6rem}
