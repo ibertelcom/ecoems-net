@@ -20,6 +20,12 @@ export const VIDEOS = {
   "/prepas-cerca-de-mi/": { n: 5, id: "oC91s8mVLgg", dur: "PT2M38S", fecha: "2026-12-07T19:15:00-06:00",
     titulo: "Preparatorias cerca de mí: prepas, CCH, Vocas y escuelas sin examen por código postal",
     desc: "Paso a paso de Prepas cerca de mí en ecoems.net: las 4 preguntas, cómo leer la lista por distancia y aciertos, las escuelas sin examen cerca de tu casa y cómo pasar la lista a tus opciones." },
+  "/como-elegir-opciones/": { n: 6, id: "1iM7H4HvZc0", dur: "PT2M36S", fecha: "2026-12-09T19:00:00-06:00",
+    titulo: "Cómo elegir y ordenar las opciones del ECOEMS para no quedarte en una escuela que no quieres",
+    desc: "Cómo se asigna el lugar en Mi Derecho, Mi Lugar, la regla para ordenar las opciones según los aciertos de tu hijo y cómo armar la lista en ecoems.net con Armar mis opciones." },
+  "/escuelas/sin-examen/": { n: 7, id: "Hhdi4_opRr8", dur: "PT2M44S", fecha: "2026-12-11T19:00:00-06:00",
+    titulo: "Prepas sin examen en CDMX y Edomex: CONALEP, Colegio de Bachilleres, CETIS, CBTIS, IEMS y más",
+    desc: "Cómo se entra a una prepa sin examen en Mi Derecho, Mi Lugar y qué ofrece cada opción: CONALEP, Colegio de Bachilleres (Bacho), CETIS y CBTIS, IEMS y Preparatorias Oficiales del Edomex, y cómo encontrar la tuya cerca de casa." },
 };
 
 const miniatura = (v) => `/img/videos/serie-ecoems-${String(v.n).padStart(2, "0")}.webp`;
