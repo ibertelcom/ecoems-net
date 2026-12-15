@@ -95,6 +95,7 @@ writeFileSync(
 // IndexNow (Bing, Yandex, Seznam…): archivo de clave en la raíz.
 export const INDEXNOW_KEY = "6573ccf8a71e37569db6b94154a2a6e4";
 writeFileSync(`dist/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
+writeFileSync("dist/ads.txt", "google.com, pub-0969997097193265, DIRECT, f08c47fec0942fa0\n");
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /datos/resultados/\n\nSitemap: ${SITIO.dominio}/sitemap.xml\nSitemap: ${SITIO.dominio}/sitemap-indice.xml\n`);
 writeFileSync(
   "dist/sitemap.xml",

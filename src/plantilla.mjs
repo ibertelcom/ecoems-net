@@ -188,6 +188,7 @@ ${script}`;
 <meta name="description" content="${descripcion}">
 <link rel="canonical" href="${canonica}">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-0969997097193265">
 <meta name="theme-color" content="#9D2449">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
