@@ -26,6 +26,12 @@ export const VIDEOS = {
   "/escuelas/sin-examen/": { n: 7, id: "Hhdi4_opRr8", dur: "PT2M44S", fecha: "2026-12-11T19:00:00-06:00",
     titulo: "Prepas sin examen en CDMX y Edomex: CONALEP, Colegio de Bachilleres, CETIS, CBTIS, IEMS y más",
     desc: "Cómo se entra a una prepa sin examen en Mi Derecho, Mi Lugar y qué ofrece cada opción: CONALEP, Colegio de Bachilleres (Bacho), CETIS y CBTIS, IEMS y Preparatorias Oficiales del Edomex, y cómo encontrar la tuya cerca de casa." },
+  "/llave-mx/": { n: 8, id: "1qAicEZ4tmk", dur: "PT2M41S", fecha: "2026-12-14T19:00:00-06:00",
+    titulo: "Llave MX para Mi Derecho, Mi Lugar: qué es la cuenta Llave y cómo crearla sin errores",
+    desc: "Qué es la Llave MX (la «llave del aspirante»), qué datos tener a la mano, a nombre de quién se crea, los errores más comunes y qué hacer si olvidaste la contraseña." },
+  "/no-quede/": { n: 10, id: "kTdeKC8kM14", dur: "PT2M13S", fecha: "2026-12-14T19:00:00-06:00",
+    titulo: "No quedé en el ECOEMS: qué hacer, registro extemporáneo y escuelas con lugares disponibles",
+    desc: "Qué hacer si no quedaste en la prepa: cómo confirmar el resultado, qué cambia según la modalidad, el registro extemporáneo, los lugares que ofrece cada escuela sin examen e intentarlo de nuevo." },
 };
 
 const miniatura = (v) => `/img/videos/serie-ecoems-${String(v.n).padStart(2, "0")}.webp`;
