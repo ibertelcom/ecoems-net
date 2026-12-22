@@ -175,6 +175,7 @@ ${cabeceraPagina({
       </div></li>`).join("")}
     </ul>
     <p><a href="${s.ruta}">Ver todos los planteles de ${s.corto}</a></p>
+    ${/Anexa/.test(p.nombre) ? `<p><a href="${s.ruta}#t-anexas">Todas las preparatorias anexas a la normal</a></p>` : ""}
     ${(() => { const l = POR_SISTEMA[p.sis]; const i = l.indexOf(p); const a = l[(i - 1 + l.length) % l.length], b = l[(i + 1) % l.length]; return `<nav class="ant-sig" aria-label="Otros planteles de ${s.corto}"><a href="${a.url}">← ${a.alias && /^(EPO|Bacho) \d/.test(a.alias) ? a.alias : a.comun}</a><a href="${b.url}">${b.alias && /^(EPO|Bacho) \d/.test(b.alias) ? b.alias : b.comun} →</a></nav>`; })()}
   </div>
 </section>
