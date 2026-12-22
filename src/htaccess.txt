@@ -3,6 +3,9 @@ Options -Indexes
 DirectoryIndex index.html
 AddType application/manifest+json .webmanifest
 AddType font/woff2 .woff2
+# Texto en UTF-8 (llms.txt, robots.txt, ads.txt): sin esto el navegador muestra mal acentos y ñ
+AddDefaultCharset UTF-8
+AddCharset utf-8 .txt .xml .webmanifest .css .js
 
 RewriteEngine On
 # https y sin www
