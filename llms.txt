@@ -1,0 +1,53 @@
+# ecoems.net
+
+> Guía independiente y gratuita para papás y aspirantes de la Ciudad de México y el Estado de México sobre el ingreso al bachillerato público: el proceso Mi Derecho, Mi Lugar, el examen ECOEMS (UNAM e IPN) y las escuelas sin examen. No es un sitio oficial: el registro, el examen y los resultados oficiales están solo en https://www.miderechomilugar.gob.mx/.
+
+Los aciertos mínimos por escuela salen de la Gaceta Electrónica de Resultados de Mi Derecho, Mi Lugar; los planteles sin examen, del buscador oficial de opciones educativas del proceso 2026. Cada página indica su fuente y su fecha de actualización. Cuando una fecha del año en curso aún no se publica, el sitio lo dice y muestra la del año anterior como referencia.
+
+## El proceso
+- [¿Qué es el ECOEMS? Significado y cómo funciona el examen 2027](https://ecoems.net/que-es-ecoems/): Qué es el ECOEMS, qué significa, para qué escuelas cuenta y en qué se diferencia del antiguo examen COMIPEMS. Explicado para papás y aspirantes.
+- [Mi Derecho, Mi Lugar 2027: enlace oficial, registro y fechas](https://ecoems.net/mi-derecho-mi-lugar/): ¿Buscas miderechomilugar.gob.mx? Aquí está el enlace oficial y la guía para papás del registro 2027: Llave MX, fechas, modalidades y qué hacer si no puedes entrar.
+- [Modalidades ECOEMS 2027: modalidad 1, 2 y 3 de Mi Derecho, Mi Lugar](https://ecoems.net/modalidades/): Diferencias entre la modalidad 1, 2 y 3 de Mi Derecho, Mi Lugar: cuántas opciones se eligen, quién presenta el examen ECOEMS y qué pasa si no alcanza lugar.
+- [Llave MX (cuenta Llave) para Mi Derecho, Mi Lugar 2027: qué es y cómo crearla](https://ecoems.net/llave-mx/): ¿Qué es la llave del aspirante? Es la Llave MX (cuenta Llave) con la que se entra a Mi Derecho, Mi Lugar 2027. Cómo crearla, qué datos pide y errores comunes.
+- [Registro Mi Derecho, Mi Lugar 2027 paso a paso (ECOEMS)](https://ecoems.net/registro/): Cómo hacer el registro de Mi Derecho, Mi Lugar para el ECOEMS: requisitos, documentos, pasos, comprobante de registro, toma de fotografía y pago del examen.
+- [Correo de Mi Derecho, Mi Lugar 2027: avisos y cómo no perderlos](https://ecoems.net/correo/): Qué correo usar en el registro de Mi Derecho, Mi Lugar (ECOEMS), qué avisos llegan, qué hacer si no llegan y el contacto oficial de Educatel.
+- [Fechas ECOEMS 2027: registro, examen y resultados](https://ecoems.net/fechas/): Calendario del ECOEMS y Mi Derecho, Mi Lugar: cuándo es el registro, el examen y los resultados. Fechas 2026 como referencia mientras sale la convocatoria 2027.
+- [Preinscripciones prepa 2027 en CDMX y Edomex: cuándo y cómo](https://ecoems.net/preinscripciones/): ¿Cuándo son las preinscripciones para la prepa 2027 en la CDMX y el Estado de México? Cómo funcionan con Mi Derecho, Mi Lugar, qué escuelas incluyen y qué preparar desde hoy.
+- [Examen ECOEMS 2027 en línea: navegador seguro, cámara y foto](https://ecoems.net/examen/): Cómo es el examen ECOEMS en línea: 128 preguntas, navegador seguro, cámara y micrófono, toma de fotografía, simulador oficial y recomendaciones para el día del examen.
+- [Resultados ECOEMS 2027: cuándo salen y buscador por folio](https://ecoems.net/resultados/): Busca tu folio y entiende tu resultado del ECOEMS: escuela asignada, aciertos, percentil y qué sigue, según la Gaceta de Resultados 2026. Y cuándo salen los de 2027.
+- [No quedé en el ECOEMS: extemporáneos 2027 y lugares libres](https://ecoems.net/no-quede/): Qué hacer si tu hijo o hija no quedó en el ECOEMS o Mi Derecho, Mi Lugar: registro extemporáneo, lugares disponibles y opciones para no perder el año.
+- [Cómo elegir opciones en el ECOEMS 2027: el orden que conviene](https://ecoems.net/como-elegir-opciones/): Cómo ordenar las escuelas en el registro de Mi Derecho, Mi Lugar: cuáles piden más aciertos de los que saca hoy, cuáles justo le alcanzan y cuáles le alcanzan con margen con lo que sabe ahora.
+- [Preguntas frecuentes del ECOEMS 2027 y Mi Derecho, Mi Lugar](https://ecoems.net/preguntas-frecuentes/): Respuestas claras a las dudas más comunes del ECOEMS y Mi Derecho, Mi Lugar: registro, Llave MX, modalidades, examen en línea, aciertos y resultados.
+
+## Datos y herramientas
+- [Aciertos ECOEMS 2027 por escuela: lo que pidió la UNAM y el IPN en 2026](https://ecoems.net/aciertos/): ECOEMS 2026: las prepas UNAM pidieron de 95 a 114 aciertos, los CCH de 85 a 97 y las vocacionales IPN de 75 a 102. Tabla 2024–2026 de las 31 escuelas y meta 2027.
+- [Calculadora de aciertos ECOEMS 2027: ¿a qué escuelas llega con lo que sabe hoy?](https://ecoems.net/calculadora/): Escribe los aciertos de su último simulacro y ve a qué prepas, CCH y vocacionales le alcanza con lo que sabe hoy, cuáles están en la orilla y cuáles necesitan más estudio. Gratis.
+- [Comparador de escuelas ECOEMS 2027: prepas, CCH y vocacionales](https://ecoems.net/comparador/): Compara dos o tres escuelas del ECOEMS lado a lado: aciertos 2024, 2025 y 2026, meta 2027, tipo de bachillerato y ubicación.
+- [Armar mis opciones del ECOEMS 2027: ordena tu lista](https://ecoems.net/armar-opciones/): Arma y ordena la lista de escuelas de la UNAM y el IPN para el registro de Mi Derecho, Mi Lugar, con sus aciertos y una etiqueta que dice si, con lo que sabe hoy, le faltan aciertos, justo le alcanza o le alcanza con margen.
+- [Preparatorias cerca de mí: prepas públicas por código postal o ubicación](https://ecoems.net/prepas-cerca-de-mi/): Preparatorias cerca de mí: encuentra las prepas, CCH, vocacionales y escuelas sin examen cerca de tu ubicación o código postal que le convienen a tu hijo según sus aciertos y lo que quiere estudiar. Te damos la lista ordenada para el registro.
+- [Mapa de prepas UNAM, vocacionales IPN y prepas sin examen](https://ecoems.net/mapa/): Mapa interactivo con las 31 prepas, CCH y vocacionales de la UNAM y el IPN y las 521 escuelas sin examen de Mi Derecho, Mi Lugar. Escribe tu código postal y ve las más cercanas.
+
+## Escuelas por sistema
+- [Escuelas del ECOEMS 2027: prepas, CCH y vocacionales](https://ecoems.net/escuelas/): Listado de las 31 escuelas de la UNAM y el IPN que asignan lugar con el examen ECOEMS: prepas, CCH y vocacionales, con sus aciertos y ubicación.
+- [Prepas de la UNAM 2027: cuántas hay, aciertos y planteles de la ENP](https://ecoems.net/escuelas/prepas-unam/): Prepas UNAM: aciertos 2024–2026 de 9 planteles (de 95 a 114 en 2026), ubicación y lo que Tepo recomienda para el ECOEMS 2027.
+- [CCH UNAM 2027: cuántos hay, aciertos y cuál elegir de los 5 planteles](https://ecoems.net/escuelas/cch-unam/): CCH UNAM: aciertos 2024–2026 de 5 planteles (de 85 a 97 en 2026), ubicación y lo que Tepo recomienda para el ECOEMS 2027.
+- [Vocacionales IPN 2027: cuántas hay, aciertos y carreras de los CECyT](https://ecoems.net/escuelas/vocacionales-ipn/): Vocacionales IPN: aciertos 2024–2026 de 17 planteles (de 75 a 102 en 2026), ubicación y lo que Tepo recomienda para el ECOEMS 2027.
+- [Prepas sin examen 2027 en CDMX y Edomex: las 521 opciones](https://ecoems.net/escuelas/sin-examen/): Las 521 prepas sin examen de Mi Derecho, Mi Lugar: CONALEP, Colegio de Bachilleres, CETIS, CBTIS, IEMS, CECyTEM, COBAEM, Preparatorias Oficiales y más, con mapa y cómo entrar.
+- [Colegio de Bachilleres 2027: los 20 planteles y cómo entrar](https://ecoems.net/escuelas/colegio-de-bachilleres/): Los 20 planteles de Colegio de Bachilleres en Mi Derecho, Mi Lugar (17 en la Ciudad de México y 3 en el Estado de México): dirección, mapa y cómo entrar sin examen.
+- [CONALEP 2027: planteles y carreras en CDMX y Edomex, e inscripción](https://ecoems.net/escuelas/conalep/): Los 57 planteles del CONALEP en CDMX y Edomex y sus 41 carreras: dirección, mapa, qué significa CONALEP y cómo es la inscripción 2027.
+- [¿CETIS y CBTIS es lo mismo? Planteles y carreras 2027 en CDMX y Edomex](https://ecoems.net/escuelas/cetis-cbtis/): ¿CETIS y CBTIS es lo mismo? Casi: los dos son de la DGETI y dan bachillerato con carrera técnica. Los 56 planteles en CDMX y Edomex, sus carreras y cómo entrar sin examen.
+- [IEMS 2027: las prepas del Gobierno de la CDMX y cómo entrar](https://ecoems.net/escuelas/iems/): Los 28 planteles de IEMS en Mi Derecho, Mi Lugar (todos en la Ciudad de México): dirección, mapa y cómo entrar sin examen.
+- [CECyTEM: planteles y carreras en el Valle de México](https://ecoems.net/escuelas/cecytem/): Los 26 planteles de CECyTEM en Mi Derecho, Mi Lugar (todos en el Estado de México): dirección, mapa, carreras técnicas y cómo entrar sin examen.
+- [COBAEM: planteles del Colegio de Bachilleres del Edomex](https://ecoems.net/escuelas/cobaem/): Los 20 planteles de COBAEM en Mi Derecho, Mi Lugar (todos en el Estado de México): dirección, mapa y cómo entrar sin examen.
+- [Preparatorias Oficiales del Edomex (EPO) 2027: cómo entrar sin examen](https://ecoems.net/escuelas/preparatorias-oficiales-edomex/): Los 205 planteles de Preparatorias Oficiales del Estado de México en Mi Derecho, Mi Lugar (todos en el Estado de México): dirección, mapa y cómo entrar sin examen.
+- [CBT Estado de México: planteles y carreras técnicas](https://ecoems.net/escuelas/cbt-edomex/): Los 38 planteles de CBT del Estado de México en Mi Derecho, Mi Lugar (todos en el Estado de México): dirección, mapa, carreras técnicas y cómo entrar sin examen.
+- [Telebachillerato Comunitario en el Valle de México](https://ecoems.net/escuelas/telebachillerato-comunitario/): Los 46 planteles de Telebachillerato Comunitario en Mi Derecho, Mi Lugar (todos en el Estado de México): dirección, mapa y cómo entrar sin examen.
+- [CEB: Centros de Estudios de Bachillerato (DGB)](https://ecoems.net/escuelas/ceb-dgb/): Los 15 planteles de Centros de Estudios de Bachillerato (DGB) en Mi Derecho, Mi Lugar (3 en la Ciudad de México y 12 en el Estado de México): dirección, mapa y cómo entrar sin examen.
+- [CBTA y Centro del Mar: bachillerato agropecuario](https://ecoems.net/escuelas/cbta/): Los 9 planteles de CBTA y Centro del Mar (DGETAyCM) en Mi Derecho, Mi Lugar (4 en la Ciudad de México y 5 en el Estado de México): dirección, mapa, carreras técnicas y cómo entrar sin examen.
+
+Además hay 443 fichas de plantel (una URL por escuela, en https://ecoems.net/escuelas/<plantel>/) con dirección, mapa, carreras y, en las escuelas con examen, los aciertos de los últimos tres procesos. Lista completa: https://ecoems.net/sitemap-indice.xml
+
+## Optional
+- [Contacto y quiénes somos](https://ecoems.net/contacto/): equipo que revisa los datos y cómo reportar un error.
+- [examenes.lat](https://examenes.lat/): simuladores y guías de estudio del mismo equipo.
+- [ECOEMS.app](https://ecoems.app/): diagnóstico gratis y seguimiento del avance del aspirante.
