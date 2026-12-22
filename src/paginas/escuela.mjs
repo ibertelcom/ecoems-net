@@ -91,6 +91,11 @@ ${cabeceraPagina({
   h1: `¿Cuántos aciertos pide ${articulo(e)} ${e.doble}?`,
   lead: `${e.honorifico ? `${e.honorifico}. ` : ""}Aciertos del ECOEMS 2024, 2025 y 2026, la meta para 2027 y lo que necesitas saber antes de ponerla en el registro de Mi Derecho, Mi Lugar.`,
   extra: `
+    <form class="alcanza" data-a2026="${e.a2026}" data-meta="${e.meta}" data-escuela="${e.slug}" data-nombre="${articulo(e)} ${e.comun}" onsubmit="return false">
+      <label for="alcanza-aciertos"><b>¿Le alcanza para ${articulo(e) === "el" ? "el" : "la"} ${e.comun}?</b> Escribe los aciertos de tu hijo o hija (de ${PREGUNTAS_EXAMEN})</label>
+      <div class="alcanza-fila"><input id="alcanza-aciertos" type="number" inputmode="numeric" min="0" max="${PREGUNTAS_EXAMEN}" placeholder="Ej. ${Math.max(0, e.a2026 - 6)}" autocomplete="off"><span class="alcanza-gratis">Gratis · sin registro · se calcula en tu teléfono</span></div>
+      <p class="alcanza-res" aria-live="polite"></p>
+    </form>
     <div class="ficha">
       <div class="ficha-cifra"><span>Aciertos 2026</span><b>${e.a2026}</b><small>de ${PREGUNTAS_EXAMEN}</small></div>
       <div class="ficha-cifra ficha-meta"><span>Tepo 🐰 recomienda</span><b>${e.meta}</b><small>2026 + ${MARGEN_TEPO}</small></div>

@@ -927,3 +927,27 @@
     });
   });
 })();
+
+// «¿Le alcanza?» en las fichas de escuelas con examen: compara sus aciertos con los de 2026 y la meta de Tepo.
+(() => {
+  const f = document.querySelector("form.alcanza");
+  if (!f) return;
+  const inp = f.querySelector("input"), res = f.querySelector(".alcanza-res");
+  const a = +f.dataset.a2026, meta = +f.dataset.meta, nombre = f.dataset.nombre;
+  const pl = (n, s) => `${n} ${s}${n === 1 ? "" : "s"}`;
+  let t;
+  const calc = () => {
+    const raw = inp.value.trim();
+    const v = Math.round(+raw);
+    if (!raw || Number.isNaN(v) || v < 0 || v > 128) { res.innerHTML = raw ? "Escribe un número de 0 a 128." : ""; f.dataset.estado = ""; return; }
+    let estado, txt;
+    if (v >= meta) { estado = "alcanza"; txt = `<b>Hoy le alcanza con margen.</b> Con ${v} aciertos pasa los ${meta} que Tepo 🐰 recomienda para ${nombre} (en 2026 pidió ${a}).`; }
+    else if (v >= a) { estado = "orilla"; txt = `<b>Hoy justo le alcanza.</b> ${v === a ? "Iguala" : "Pasa"} los ${a} aciertos que pidió ${nombre} en 2026, pero sin margen: le ${meta - v === 1 ? "falta" : "faltan"} ${pl(meta - v, "acierto")} para lo que Tepo 🐰 recomienda.`; }
+    else { estado = "reto"; txt = `<b>Hoy le faltan aciertos.</b> Le ${a - v === 1 ? "falta" : "faltan"} ${pl(a - v, "acierto")} para los ${a} que pidió ${nombre} en 2026 y ${pl(meta - v, "acierto")} para lo que Tepo 🐰 recomienda.`; }
+    f.dataset.estado = estado;
+    res.innerHTML = `${txt} <a href="/calculadora/">Ver a qué otras escuelas le alcanza</a>. <small>Es una referencia con los aciertos de 2026, no una garantía.</small>`;
+    clearTimeout(t);
+    t = setTimeout(() => { try { window.gtag && gtag("event", "alcanza_uso", { escuela: f.dataset.escuela, aciertos: v, resultado: estado }); } catch (e) {} }, 1200);
+  };
+  inp.addEventListener("input", calc);
+})();

@@ -8,6 +8,8 @@ import { IMAGENES } from "./src/imagenes.mjs";
 import { promptsImagenes } from "./src/prompts-imagenes.mjs";
 import { relacionadas } from "./src/relacionadas.mjs";
 import { bloqueVideo, videoLd } from "./src/videos.mjs";
+import { grafo } from "./src/grafo.mjs";
+import { llmsTxt } from "./src/llms.mjs";
 import * as inicio from "./src/paginas/inicio.mjs";
 import * as aciertos from "./src/paginas/aciertos.mjs";
 import * as escuela from "./src/paginas/escuela.mjs";
@@ -66,7 +68,7 @@ for (const p of PAGINAS) {
     const ant = lastmodPrev[p.META.ruta];
     lastmod[p.META.ruta] = ant && ant.h === h ? ant : { h, iso: HOY_MX };
   }
-  const comun = { titulo: p.META.titulo, descripcion: p.META.descripcion, ruta: p.META.ruta, cuerpo: cuerpoHtml, jsonld: [...p.jsonld(), ...videoLd(p.META.ruta)], seccion: p.seccion, og };
+  const comun = { titulo: p.META.titulo, descripcion: p.META.descripcion, ruta: p.META.ruta, cuerpo: cuerpoHtml, jsonld: [grafo(p.META.ruta, [...p.jsonld(), ...videoLd(p.META.ruta)])], seccion: p.seccion, og };
   const destino = p.META.ruta === "/" ? "dist/index.html" : `dist${p.META.ruta}index.html`;
   mkdirSync(destino.replace(/index\.html$/, ""), { recursive: true });
   const html = documento({ ...comun, css: { href: `/estilos.css?v=${ver}` }, js: { src: `/app.js?v=${ver}` } });
@@ -95,6 +97,7 @@ writeFileSync(
 // IndexNow (Bing, Yandex, Seznam…): archivo de clave en la raíz.
 export const INDEXNOW_KEY = "6573ccf8a71e37569db6b94154a2a6e4";
 writeFileSync(`dist/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
+writeFileSync("dist/llms.txt", llmsTxt(PAGINAS));
 writeFileSync("dist/ads.txt", "google.com, pub-0969997097193265, DIRECT, f08c47fec0942fa0\n");
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /datos/resultados/\n\nSitemap: ${SITIO.dominio}/sitemap.xml\nSitemap: ${SITIO.dominio}/sitemap-indice.xml\n`);
 writeFileSync(

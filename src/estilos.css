@@ -1007,3 +1007,19 @@ li[id]:target .tarjeta-escuela { border-color: var(--verde); box-shadow: 0 0 0 3
 .video-yt-btn:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
 .video-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-yt-nota{font-size:.9rem;opacity:.85;margin-top:.6rem}
+
+/* «¿Le alcanza?» en fichas con examen (dentro del hero, en el primer pantallazo) */
+.alcanza { display: none; margin-top: 16px; max-width: 900px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, .1); border: 1px solid var(--hero-borde); color: var(--hero-tinta); }
+.js .alcanza { display: block; }
+.alcanza label { display: block; font-size: 1rem; line-height: 1.4; }
+.alcanza-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
+.alcanza input { width: 130px; font: inherit; font-size: 1.25rem; font-weight: 700; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--hero-borde); background: rgba(255, 255, 255, .95); color: #2E2E30; }
+.alcanza input:focus-visible { outline: 3px solid var(--hero-enlace); outline-offset: 2px; }
+.alcanza-gratis { font-size: .85rem; color: var(--hero-suave); }
+.alcanza-res { margin: 10px 0 0; line-height: 1.45; }
+.alcanza-res:empty { margin: 0; }
+.alcanza-res a { color: var(--hero-enlace); }
+.alcanza-res small { color: var(--hero-suave); }
+.alcanza[data-estado="alcanza"] .alcanza-res b { color: #9BE7B0; }
+.alcanza[data-estado="orilla"] .alcanza-res b { color: #FFD98A; }
+.alcanza[data-estado="reto"] .alcanza-res b { color: #FFB4AC; }

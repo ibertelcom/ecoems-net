@@ -57,6 +57,25 @@ function chips(esp, n = 99) {
 }
 
 // ---------- Ficha de plantel ----------
+// Apertura en tres oraciones (SEO semántico, 22-dic-2026): qué es · cómo se entra · un dato de la fuente oficial.
+// Bachilleres queda fuera hasta medir el regreso de su title (4-ene-2027).
+const ENTRADA = "No pide examen: se elige en la modalidad 1 o 3 de Mi Derecho, Mi Lugar, y el lugar depende del orden de tus opciones y de los lugares disponibles.";
+const SIS_DE = { conalep: "del Colegio Nacional de Educación Profesional Técnica (CONALEP)", dgeti: "de la DGETI (CETIS y CBTIS)", iems: "del Instituto de Educación Media Superior (IEMS) de la Ciudad de México", cecytem: "del CECyTEM", cobaem: "del Colegio de Bachilleres del Estado de México (COBAEM)", epo: "de las Preparatorias Oficiales del Estado de México" };
+const primera = (t) => (t.match(/^.*?\.(?=\s|$)/) ?? [t])[0];
+function leadHub(s, n, cdmx, edomex, nCarreras) {
+  const donde = cdmx && edomex ? `${cdmx} en la Ciudad de México y ${edomex} en el Estado de México` : cdmx ? "todos en la Ciudad de México" : "todos en el Estado de México";
+  return `${primera(s.desc)} Sus planteles no piden examen: se eligen en la modalidad 1 o 3 de Mi Derecho, Mi Lugar, y el lugar depende del orden de tus opciones y de los lugares disponibles. En el proceso 2026 participaron ${pl(n, "plantel", "planteles")} (${donde})${nCarreras ? ` con ${nCarreras} carreras técnicas distintas` : ""}.`;
+}
+function leadFicha(p, s, { quien, alias, padre, tecnica }) {
+  const ent = p.entidad === "CDMX" ? "Ciudad de México" : "Estado de México";
+  const quienEs = `${p.nombre}${alias ? ` (${alias})` : ""}`;
+  const que = padre ? `un módulo de la <a href="${padre.url}">${padre.comun}</a>, de ${TIPO[s.tipo]},` : `un plantel de ${TIPO[s.tipo]} ${SIS_DE[p.sis] ?? `de ${s.nombre}`}`;
+  const dato = tecnica
+    ? `En 2026 ofreció ${pl(p.esp.length, "carrera técnica", "carreras técnicas")}: ${p.esp.length > 4 ? `${p.esp.slice(0, 3).map((e) => e.nombre).join(", ")} y ${pl(p.esp.length - 3, "más", "más")}` : p.esp.map((e) => e.nombre).join(", ").replace(/, ([^,]*)$/, " y $1")}.`
+    : p.clave ? `En el proceso 2026 su clave de opción fue ${p.clave}.` : "";
+  return `${quienEs}${p.hon ? ` «${p.hon}»` : ""} es ${que} en ${p.municipio}, ${ent}. ${ENTRADA}${dato ? ` ${dato}` : ""}`;
+}
+
 function ficha(p) {
   const s = SISTEMAS[p.sis];
   const ruta = p.url;
@@ -99,7 +118,7 @@ ${cabeceraPagina({
   migasHtml: m.html,
   linea: "sin",
   h1: `${nombre}${alias ? ` (${alias})` : ""}: ${tecnica ? "carreras, " : ""}dirección y cómo entrar`,
-  lead: `${p.hon ? `${p.hon}. ` : ""}${TIPO[s.tipo].charAt(0).toUpperCase() + TIPO[s.tipo].slice(1)} ${s.largo ? `del ${s.largo}` : `de ${s.nombre}`} en ${p.municipio}${alias ? `, conocida como ${quien} o ${alias}` : ""}${padre ? `. Es un módulo de la <a href="${padre.url}">${padre.comun}</a>` : ""}. No pide examen: se elige en el registro de Mi Derecho, Mi Lugar.`,
+  lead: p.sis === "bachilleres" ? `${p.hon ? `${p.hon}. ` : ""}${TIPO[s.tipo].charAt(0).toUpperCase() + TIPO[s.tipo].slice(1)} ${s.largo ? `del ${s.largo}` : `de ${s.nombre}`} en ${p.municipio}${alias ? `, conocida como ${quien} o ${alias}` : ""}${padre ? `. Es un módulo de la <a href="${padre.url}">${padre.comun}</a>` : ""}. No pide examen: se elige en el registro de Mi Derecho, Mi Lugar.` : leadFicha(p, s, { quien, alias, padre, tecnica }),
   extra: `
     <div class="ficha">
       <div class="ficha-cifra ficha-meta"><span>Examen</span><b class="ficha-texto">No pide</b><small>Modalidad 1 o 3</small></div>
@@ -361,7 +380,7 @@ ${cabeceraPagina({
   migasHtml: m.html,
   linea: "sin",
   h1,
-  lead: `Los ${lista.length} planteles de ${s.nombre} que participan en Mi Derecho, Mi Lugar, con su dirección${carreras.length ? ", sus carreras técnicas" : ""} y cómo elegirlos sin examen.`,
+  lead: k === "bachilleres" ? `Los ${lista.length} planteles de ${s.nombre} que participan en Mi Derecho, Mi Lugar, con su dirección${carreras.length ? ", sus carreras técnicas" : ""} y cómo elegirlos sin examen.` : leadHub(s, lista.length, cdmx, edomex, carreras.length),
   extra: `
     <div class="ficha">
       <div class="ficha-cifra ficha-meta"><span>Planteles</span><b>${lista.length}</b><small>en el proceso 2026</small></div>
