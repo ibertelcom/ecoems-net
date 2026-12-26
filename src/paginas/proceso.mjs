@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Páginas del proceso ECOEMS / Mi Derecho, Mi Lugar. Cada una es una "parada" de la ruta.
 // Fuentes: Convocatoria Mi Derecho, Mi Lugar 2026 (miderechomilugar.gob.mx) e instructivo IPN-UNAM 2026.
 // Las fechas 2027 no se han publicado: se muestran las de 2026 como referencia.
@@ -29,6 +30,28 @@ function ctaHerramientas([titulo, claves]) {
 }
 
 const aviso2027 = avisoConvocatoria();
+
+// Bloque «Preinscripciones 2027» listo para el día de la convocatoria oficial.
+// Mientras src/datos/convocatoria-2027.json tenga publicada:false, la página no cambia.
+const CONV27 = JSON.parse(readFileSync(new URL("../datos/convocatoria-2027.json", import.meta.url), "utf8"));
+if (CONV27.publicada) {
+  const faltan = ["fecha_publicacion", "url_convocatoria", "registro_inicio", "registro_fin", "examen", "gaceta_resultados", "extemporaneo"].filter((k) => !String(CONV27[k] || "").trim());
+  if (faltan.length) throw new Error(`convocatoria-2027.json: publicada=true pero faltan ${faltan.join(", ")}`);
+  if (!/^https:\/\/([a-z0-9-]+\.)*gob\.mx\//.test(CONV27.url_convocatoria)) throw new Error("convocatoria-2027.json: url_convocatoria debe ser un sitio oficial .gob.mx");
+}
+function bloquePreinscripciones2027() {
+  const c = CONV27;
+  return `<p><b>Ya salió la convocatoria oficial 2027.</b> Mi Derecho, Mi Lugar la publicó el ${c.fecha_publicacion}. La preinscripción a la prepa en la CDMX y la zona metropolitana del Estado de México es el registro en línea, del <b>${c.registro_inicio} al ${c.registro_fin}</b>, con Llave MX.</p>
+        <div class="tabla-envoltura"><table class="tabla-fechas"><caption>Fechas oficiales 2027</caption><thead><tr><th scope="col">Fecha 2027</th><th scope="col">Qué pasa</th></tr></thead><tbody>
+          <tr><th scope="row">${c.registro_inicio} al ${c.registro_fin}</th><td><a href="/registro/">Registro en línea (preinscripción)</a></td></tr>
+          <tr><th scope="row">${c.examen}</th><td><a href="/examen/">Examen ECOEMS</a> (solo modalidades con UNAM o IPN)</td></tr>
+          <tr><th scope="row">${c.gaceta_resultados}</th><td><a href="/resultados/">Gaceta de resultados</a></td></tr>
+          <tr><th scope="row">${c.extemporaneo}</th><td><a href="/no-quede/">Registro extemporáneo</a></td></tr>
+        </tbody></table></div>
+        ${(c.notas || []).map((n) => `<p>${n}</p>`).join("")}
+        <p>Es <b>una sola preinscripción</b> para todas las escuelas públicas del proceso, con y sin examen: no hay que ir plantel por plantel.</p>
+        <p class="fuente">Fuente: <a href="${c.url_convocatoria}" rel="noopener" target="_blank">convocatoria oficial Mi Derecho, Mi Lugar 2027</a>. El calendario completo está en <a href="/fechas/">fechas del ECOEMS</a>.</p>`;
+}
 
 // Orden de la ruta (para la mini ruta y los botones anterior/siguiente)
 // [slug, etiqueta corta de la mini ruta, nombre completo con la palabra clave (para títulos y anterior/siguiente)]
@@ -452,7 +475,7 @@ const PAGINAS = [
     h1: "Preinscripciones a la prepa 2027 en la CDMX y el Estado de México",
     lead: "En la Ciudad de México y la zona metropolitana del Estado de México no hay una preinscripción por escuela: el registro de Mi Derecho, Mi Lugar es la preinscripción. Aquí te explicamos cuándo fue en 2026, qué escuelas entran y qué conviene tener listo antes de que salga la convocatoria 2027.",
     secciones: [
-      ["¿Cuándo son las preinscripciones para la prepa 2027?", `${aviso2027}
+      ["¿Cuándo son las preinscripciones para la prepa 2027?", CONV27.publicada ? bloquePreinscripciones2027() : `${aviso2027}
         <p>Al 6 de noviembre de 2026 todavía <b>no hay fecha oficial</b> para 2027. Como referencia, en 2026 el registro de Mi Derecho, Mi Lugar, que funciona como preinscripción para todas las escuelas públicas del proceso, fue del <b>17 de marzo al 14 de abril</b>, en línea y con Llave MX.</p>
         <p>Es decir: si tu hijo o hija está en tercero de secundaria, la preinscripción a la prepa se hace <b>una sola vez</b>, en ${of()}, y ahí se eligen y ordenan las escuelas. No hay que ir plantel por plantel.</p>
         <div class="tabla-envoltura"><table class="tabla-fechas"><caption>Fechas clave de 2026 (referencia para 2027)</caption><thead><tr><th scope="col">Fecha 2026</th><th scope="col">Qué pasa</th></tr></thead><tbody>
@@ -479,7 +502,7 @@ const PAGINAS = [
     ],
     cta: ["Para armar la lista desde hoy", ["cerca", "armar"]],
     faq: [
-      ["¿Cuándo son las preinscripciones para la prepa 2027?", "Todavía no hay fecha oficial. En la CDMX y la zona metropolitana del Edomex la preinscripción es el registro de Mi Derecho, Mi Lugar, que en 2026 fue del 17 de marzo al 14 de abril."],
+      ["¿Cuándo son las preinscripciones para la prepa 2027?", CONV27.publicada ? `Según la convocatoria oficial, el registro de Mi Derecho, Mi Lugar (la preinscripción) es del ${CONV27.registro_inicio} al ${CONV27.registro_fin}, en línea y con Llave MX.` : "Todavía no hay fecha oficial. En la CDMX y la zona metropolitana del Edomex la preinscripción es el registro de Mi Derecho, Mi Lugar, que en 2026 fue del 17 de marzo al 14 de abril."],
       ["¿Hay que preinscribirse en cada prepa?", "No, para las escuelas que participan en Mi Derecho, Mi Lugar. Se hace un solo registro en miderechomilugar.gob.mx y ahí se eligen y ordenan las escuelas, con y sin examen."],
       ["¿Cuál es la convocatoria para preparatoria en la CDMX y el Edomex?", "La de Mi Derecho, Mi Lugar: una sola convocatoria para las prepas públicas con examen (UNAM e IPN) y sin examen de la zona metropolitana. La de 2027 todavía no sale: la de 2026 se publicó el 13 de febrero, así que se espera para mediados de febrero de 2027 (estimado). Cuando se publique actualizamos esta página y el <a href=\"/fechas/\">calendario</a>."],
       ["¿Las preparatorias oficiales del Estado de México tienen preinscripción aparte?", "No. Las Preparatorias Oficiales que participan en Mi Derecho, Mi Lugar se eligen en el mismo registro, sin examen."],

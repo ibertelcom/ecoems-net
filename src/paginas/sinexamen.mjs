@@ -331,9 +331,24 @@ function extraHub(k, lista) {
     <h2 id="t-numeros">Preparatorias Oficiales por número (EPO)</h2>
     <p>Busca tu EPO por su número:</p>
     <ul class="chips chips-enlace">${numeradas.map((p) => `<li><a href="${p.url}">${p.alias}</a></li>`).join("")}</ul>
+    <p>¿No encuentras tu número? Aquí están las ${numeradas.length} EPO que participan en Mi Derecho, Mi Lugar. Si la tuya no aparece, lo más probable es que esté fuera de la zona metropolitana: revisa la sección siguiente.</p>
+  </div>
+</section>
+<section class="seccion" aria-labelledby="t-fuera-zm">
+  <div class="contenedor contenedor-angosto prosa">
+    <h2 id="t-fuera-zm">EPO fuera de la zona metropolitana (como la EPO 23 de Lerma)</h2>
+    <p>No todas las Preparatorias Oficiales entran por Mi Derecho, Mi Lugar. Las que están en los <b>103 municipios del Estado de México que no forman parte de la zona metropolitana</b> se piden con otra convocatoria del Gobierno del Estado: <b>«Ingreso a la Educación Media Superior para los 103 Municipios»</b>, de la SECTI (Secretaría de Educación, Ciencia, Tecnología e Innovación). Por ejemplo, la <b>EPO 23 está en Lerma</b>, así que va por ese proceso y no por el de esta guía.</p>
+    <ul>
+      <li><b>Dónde se registra:</b> en <a href="https://ingresoms.103municipios.edugem.gob.mx" rel="noopener" target="_blank">ingresoms.103municipios.edugem.gob.mx</a> (sitio oficial).</li>
+      <li><b>Cómo se asigna:</b> sin examen. Eliges de 6 a 10 planteles y la asignación toma en cuenta los lugares disponibles y tu domicilio.</li>
+      <li><b>Cuándo:</b> en 2026 el registro fue en marzo, por letra inicial de la CURP, y los resultados salieron el 17 de agosto. Las fechas de 2027 se conocen cuando el Gobierno del Estado publique la nueva convocatoria.</li>
+    </ul>
+    <p>Los 22 municipios de la zona metropolitana que sí van por Mi Derecho, Mi Lugar son: Acolman, Atizapán de Zaragoza, Chalco, Chicoloapan, Chimalhuacán, Coacalco, Cuautitlán, Cuautitlán Izcalli, Ecatepec, Huixquilucan, Ixtapaluca, Naucalpan, Nezahualcóyotl, Nicolás Romero, La Paz, Tecámac, Tepotzotlán, Texcoco, Tlalnepantla, Tultepec, Tultitlán y Valle de Chalco Solidaridad.</p>
+    <p class="nota">Fuente: convocatoria «Ingreso a la Educación Media Superior para los 103 Municipios, Promoción 2026» (SECTI, Gobierno del Estado de México).</p>
   </div>
 </section>`;
     faq.push(["¿Qué es una preparatoria anexa a la normal?", "Es una Preparatoria Oficial del Estado de México que funciona junto a una escuela normal. Da bachillerato general y se elige sin examen en Mi Derecho, Mi Lugar."]);
+    faq.push(["¿Por qué no aparece la EPO 23?", "Porque está en Lerma, fuera de la zona metropolitana. Las Preparatorias Oficiales de los 103 municipios que no son zona metropolitana se piden con la convocatoria «Ingreso a la Educación Media Superior para los 103 Municipios» de la SECTI, en ingresoms.103municipios.edugem.gob.mx, no en Mi Derecho, Mi Lugar."]);
     faq.push(["¿EPO y Preparatoria Oficial es lo mismo?", "Sí. EPO significa Escuela Preparatoria Oficial: «EPO 110» y «Preparatoria Oficial 110» son la misma escuela."]);
   }
   return { html, faq };

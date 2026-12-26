@@ -1,0 +1,12 @@
+{
+  "_instrucciones": "Llenar SOLO con la convocatoria oficial Mi Derecho, Mi Lugar 2027 (miderechomilugar.gob.mx). Fechas en texto tal como las da la convocatoria ('17 de marzo de 2027'). Al llenar todo, cambiar publicada a true, correr node build.mjs (falla si falta algo), publicar y marcar /preinscripciones/ como no_detectada en el registro.",
+  "publicada": false,
+  "fecha_publicacion": "",
+  "url_convocatoria": "",
+  "registro_inicio": "",
+  "registro_fin": "",
+  "examen": "",
+  "gaceta_resultados": "",
+  "extemporaneo": "",
+  "notas": []
+}
