@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Escuelas sin examen: una página por institución (hub) y una ficha por plantel donde hay búsquedas por plantel.
 // Datos del buscador oficial de Mi Derecho, Mi Lugar (src/sinexamen.mjs).
 import { existsSync } from "node:fs";
@@ -7,6 +8,15 @@ import { icono } from "../iconos.mjs";
 import { registrar, IMAGENES } from "../imagenes.mjs";
 import { SITIO } from "../plantilla.mjs";
 import { migas, cabeceraPagina, faqLd, paginaLd, ACTUALIZADO } from "../componentes.mjs";
+
+// Píldoras de la ficha (alcaldía, «No pide»…): el texto se achica según el ancho en em de su palabra más larga,
+// medido con la fuente del sitio (src/datos/anchos-ficha.json), con un mínimo legible. Si aun así no cabe,
+// las palabras largas se parten por sílabas con guion suave (&shy;) en vez de cortarse a media letra.
+const ANCHOS_FICHA = JSON.parse(readFileSync(new URL("../datos/anchos-ficha.json", import.meta.url), "utf8"));
+const SILABAS = { "Nezahualcóyotl": "Ne-za-hual-có-yotl", "Chimalhuacán": "Chi-mal-hua-cán", "Azcapotzalco": "Az-ca-pot-zal-co", "Huixquilucan": "Huix-qui-lu-can", "Cuauhtémoc": "Cuauh-té-moc", "Chicoloapan": "Chi-co-loa-pan", "Tlalnepantla": "Tlal-ne-pan-tla", "Tepotzotlán": "Te-pot-zo-tlán", "Berriozábal": "Be-rrio-zá-bal", "Solidaridad": "So-li-da-ri-dad", "Venustiano": "Ve-nus-tia-no", "Cuajimalpa": "Cua-ji-mal-pa", "Xochimilco": "Xo-chi-mil-co", "Magdalena": "Mag-da-le-na", "Iztapalapa": "Iz-ta-pa-la-pa", "Ixtapaluca": "Ix-ta-pa-lu-ca", "Cuautitlán": "Cuau-ti-tlán", "Naucalpan": "Nau-cal-pan", "Coyoacán": "Co-yoa-cán", "Atizapán": "A-ti-za-pán", "Zaragoza": "Za-ra-go-za", "Chimalhuacan": "Chi-mal-hua-can" };
+const anchoFicha = (txt) => (Math.max(...String(txt).split(/\s+/).map((w) => ANCHOS_FICHA[w] ?? [...w].length * 0.64)) * 1.06).toFixed(2);
+const silabear = (txt) => String(txt).replace(/ A\. /g, " A.\u00a0").split(/(\s+)/).map((w) => (SILABAS[w] ? SILABAS[w].replace(/-/g, "&shy;") : w)).join("");
+const fichaTexto = (txt) => `<b class="ficha-texto" style="--ancho:${anchoFicha(txt)}">${silabear(txt)}</b>`;
 
 const ORDEN = ["conalep", "bachilleres", "dgeti", "iems", "cecytem", "cobaem", "epo", "cbt", "tbc", "ceb", "cbta"];
 const pl = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
@@ -121,10 +131,10 @@ ${cabeceraPagina({
   lead: p.sis === "bachilleres" ? `${p.hon ? `${p.hon}. ` : ""}${TIPO[s.tipo].charAt(0).toUpperCase() + TIPO[s.tipo].slice(1)} ${s.largo ? `del ${s.largo}` : `de ${s.nombre}`} en ${p.municipio}${alias ? `, conocida como ${quien} o ${alias}` : ""}${padre ? `. Es un módulo de la <a href="${padre.url}">${padre.comun}</a>` : ""}. No pide examen: se elige en el registro de Mi Derecho, Mi Lugar.` : leadFicha(p, s, { quien, alias, padre, tecnica }),
   extra: `
     <div class="ficha">
-      <div class="ficha-cifra ficha-meta"><span>Examen</span><b class="ficha-texto">No pide</b><small>Modalidad 1 o 3</small></div>
-      <div class="ficha-cifra"><span>${tecnica ? "Carreras técnicas" : "Tipo"}</span><b${tecnica ? "" : ' class="ficha-texto"'}>${tecnica ? p.esp.length : "General"}</b><small>${tecnica ? "en 2026" : "bachillerato"}</small></div>
-      <div class="ficha-cifra"><span>Ubicación</span><b class="ficha-texto">${p.municipio}</b><small>${p.entidad === "CDMX" ? "Ciudad de México" : "Estado de México"}</small></div>
-      <div class="ficha-cifra"><span>Accesibilidad</span><b class="ficha-texto">${p.acc ? "Sí" : "No indicada"}</b><small>personas con discapacidad</small></div>
+      <div class="ficha-cifra ficha-meta"><span>Examen</span>${fichaTexto("No pide")}<small>Modalidad 1 o 3</small></div>
+      <div class="ficha-cifra"><span>${tecnica ? "Carreras técnicas" : "Tipo"}</span>${tecnica ? `<b>${p.esp.length}</b>` : fichaTexto("General")}<small>${tecnica ? "en 2026" : "bachillerato"}</small></div>
+      <div class="ficha-cifra"><span>Ubicación</span>${fichaTexto(p.municipio)}<small>${p.entidad === "CDMX" ? "Ciudad de México" : "Estado de México"}</small></div>
+      <div class="ficha-cifra"><span>Accesibilidad</span>${fichaTexto(p.acc ? "Sí" : "No indicada")}<small>personas con discapacidad</small></div>
     </div>`,
 })}
 
@@ -402,7 +412,7 @@ ${cabeceraPagina({
       <div class="ficha-cifra ficha-meta"><span>Planteles</span><b>${lista.length}</b><small>en el proceso 2026</small></div>
       <div class="ficha-cifra"><span>CDMX</span><b>${cdmx}</b><small>planteles</small></div>
       <div class="ficha-cifra"><span>Edomex</span><b>${edomex}</b><small>planteles</small></div>
-      <div class="ficha-cifra"><span>${carreras.length ? "Carreras técnicas" : "Examen"}</span><b${carreras.length ? "" : ' class="ficha-texto"'}>${carreras.length || "No pide"}</b><small>${carreras.length ? "distintas" : "modalidad 1 o 3"}</small></div>
+      <div class="ficha-cifra"><span>${carreras.length ? "Carreras técnicas" : "Examen"}</span>${carreras.length ? `<b>${carreras.length}</b>` : fichaTexto("No pide")}<small>${carreras.length ? "distintas" : "modalidad 1 o 3"}</small></div>
     </div>`,
 })}
 

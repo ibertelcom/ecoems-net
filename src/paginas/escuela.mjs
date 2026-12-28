@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Una página por escuela: /escuelas/<slug>/
 import { ESCUELAS, PREGUNTAS_EXAMEN, MARGEN_TEPO, grupoDe, parecidas } from "../datos.mjs";
 import { caminosExternos } from "../externos.mjs";
@@ -7,6 +8,15 @@ import { SITIO, utm } from "../plantilla.mjs";
 import { migas, cabeceraPagina, faqBloque, faqLd, paginaLd, cambio, ACTUALIZADO } from "../componentes.mjs";
 import { cercanas } from "../sinexamen.mjs";
 import { miniMapa } from "./sinexamen.mjs";
+
+// Píldoras de la ficha (alcaldía, «No pide»…): el texto se achica según el ancho en em de su palabra más larga,
+// medido con la fuente del sitio (src/datos/anchos-ficha.json), con un mínimo legible. Si aun así no cabe,
+// las palabras largas se parten por sílabas con guion suave (&shy;) en vez de cortarse a media letra.
+const ANCHOS_FICHA = JSON.parse(readFileSync(new URL("../datos/anchos-ficha.json", import.meta.url), "utf8"));
+const SILABAS = { "Nezahualcóyotl": "Ne-za-hual-có-yotl", "Chimalhuacán": "Chi-mal-hua-cán", "Azcapotzalco": "Az-ca-pot-zal-co", "Huixquilucan": "Huix-qui-lu-can", "Cuauhtémoc": "Cuauh-té-moc", "Chicoloapan": "Chi-co-loa-pan", "Tlalnepantla": "Tlal-ne-pan-tla", "Tepotzotlán": "Te-pot-zo-tlán", "Berriozábal": "Be-rrio-zá-bal", "Solidaridad": "So-li-da-ri-dad", "Venustiano": "Ve-nus-tia-no", "Cuajimalpa": "Cua-ji-mal-pa", "Xochimilco": "Xo-chi-mil-co", "Magdalena": "Mag-da-le-na", "Iztapalapa": "Iz-ta-pa-la-pa", "Ixtapaluca": "Ix-ta-pa-lu-ca", "Cuautitlán": "Cuau-ti-tlán", "Naucalpan": "Nau-cal-pan", "Coyoacán": "Co-yoa-cán", "Atizapán": "A-ti-za-pán", "Zaragoza": "Za-ra-go-za", "Chimalhuacan": "Chi-mal-hua-can" };
+const anchoFicha = (txt) => (Math.max(...String(txt).split(/\s+/).map((w) => ANCHOS_FICHA[w] ?? [...w].length * 0.64)) * 1.06).toFixed(2);
+const silabear = (txt) => String(txt).replace(/ A\. /g, " A.\u00a0").split(/(\s+)/).map((w) => (SILABAS[w] ? SILABAS[w].replace(/-/g, "&shy;") : w)).join("");
+const fichaTexto = (txt) => `<b class="ficha-texto" style="--ancho:${anchoFicha(txt)}">${silabear(txt)}</b>`;
 
 const HUB = { enp: "/escuelas/prepas-unam/", cch: "/escuelas/cch-unam/", voca: "/escuelas/vocacionales-ipn/" };
 
@@ -100,7 +110,7 @@ ${cabeceraPagina({
       <div class="ficha-cifra"><span>Aciertos 2026</span><b>${e.a2026}</b><small>de ${PREGUNTAS_EXAMEN}</small></div>
       <div class="ficha-cifra ficha-meta"><span>Tepo 🐰 recomienda</span><b>${e.meta}</b><small>2026 + ${MARGEN_TEPO}</small></div>
       <div class="ficha-cifra"><span>Lugar en ${g.titulo}</span><b>${e.lugarLinea}<i>/${e.totalLinea}</i></b><small>por aciertos 2026</small></div>
-      <div class="ficha-cifra"><span>Ubicación</span><b class="ficha-texto">${e.alcaldia ?? "Por confirmar"}</b><small>${e.entidad === "CDMX" ? "Ciudad de México" : (e.entidad ?? "")}</small></div>
+      <div class="ficha-cifra"><span>Ubicación</span>${fichaTexto(e.alcaldia ?? "Por confirmar")}<small>${e.entidad === "CDMX" ? "Ciudad de México" : (e.entidad ?? "")}</small></div>
     </div>`,
 })}
 
