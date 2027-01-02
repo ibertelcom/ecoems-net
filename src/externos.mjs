@@ -68,7 +68,7 @@ export function caminosExternos(ruta, campana, desc = {}) {
 // utm_content = slug de la página, para medir en ecoems.app (origen_utm_content) de qué página llega cada papá.
 // HTML estático sin imágenes ni JS: no mueve el contenido (CLS 0).
 export function bloqueDiagnostico(slug) {
-  const u = new URL(`${SITIO.app}/registro`);
+  const u = new URL("registro", SITIO.app.endsWith("/") ? SITIO.app : SITIO.app + "/");
   u.searchParams.set("utm_source", "ecoems.net");
   u.searchParams.set("utm_medium", "referral");
   u.searchParams.set("utm_campaign", "bloque-diagnostico");
