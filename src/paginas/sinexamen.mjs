@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 // Datos del buscador oficial de Mi Derecho, Mi Lugar (src/sinexamen.mjs).
 import { existsSync } from "node:fs";
 import { SISTEMAS, POR_SISTEMA, PLANTELES, FUENTE_SIN, cercanas } from "../sinexamen.mjs";
-import { caminosExternos } from "../externos.mjs";
+import { caminosExternos, bloqueDiagnostico } from "../externos.mjs";
 import { icono } from "../iconos.mjs";
 import { registrar, IMAGENES } from "../imagenes.mjs";
 import { SITIO } from "../plantilla.mjs";
@@ -206,6 +206,7 @@ ${cabeceraPagina({
   </div>
 </section>
 
+${bloqueDiagnostico(`escuelas-${p.slug}`)}
 <section class="seccion seccion-estudiar" aria-labelledby="t-externos">
   <div class="contenedor contenedor-angosto">
     <h2 id="t-externos">Antes de inscribirse en ${qa}</h2>

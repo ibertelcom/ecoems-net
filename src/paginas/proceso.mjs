@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 // Fuentes: Convocatoria Mi Derecho, Mi Lugar 2026 (miderechomilugar.gob.mx) e instructivo IPN-UNAM 2026.
 // Las fechas 2027 no se han publicado: se muestran las de 2026 como referencia.
 import { ESCUELAS, GRUPOS, RESUMEN, PREGUNTAS_EXAMEN, MARGEN_TEPO } from "../datos.mjs";
-import { caminosExternos } from "../externos.mjs";
+import { caminosExternos, bloqueDiagnostico } from "../externos.mjs";
 import { icono } from "../iconos.mjs";
 import { imagen, registrar } from "../imagenes.mjs";
 import { SITIO, utm } from "../plantilla.mjs";
@@ -130,6 +130,7 @@ ${d.antes ? d.antes() : ""}
 ${secciones}
 ${d.cta ? ctaHerramientas(d.cta) : ""}
 ${anteriorSiguiente(d.slug)}
+${d.slug === "que-es-ecoems" ? bloqueDiagnostico("que-es-ecoems") : ""}
 ${d.sinCaminos ? "" : caminos(d.slug)}
 <div class="anuncio" data-anuncio="proceso-${d.slug}" hidden></div>
 ${d.faq?.length ? faqBloque(d.faq, d.faqTitulo ?? "Preguntas frecuentes") : ""}`;

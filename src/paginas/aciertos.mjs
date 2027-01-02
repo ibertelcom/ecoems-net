@@ -2,7 +2,7 @@
 import { SISTEMAS, POR_SISTEMA } from "../sinexamen.mjs";
 import { SISTEMAS_ORDEN } from "./sinexamen.mjs";
 import { ESCUELAS, GRUPOS, RESUMEN, PREGUNTAS_EXAMEN, MARGEN_TEPO } from "../datos.mjs";
-import { caminosExternos } from "../externos.mjs";
+import { caminosExternos, bloqueDiagnostico } from "../externos.mjs";
 import { icono } from "../iconos.mjs";
 import { imagen, registrar } from "../imagenes.mjs";
 import { SITIO, utm } from "../plantilla.mjs";
@@ -139,6 +139,7 @@ ${cabeceraPagina({
     <p>Para ver cómo se movieron: en 2025 las prepas de la UNAM pidieron de ${rango(GRUPOS[0].escuelas.map((e) => e.a2025))}, los CCH de ${rango(GRUPOS[1].escuelas.map((e) => e.a2025))} y las vocacionales de ${rango(GRUPOS[2].escuelas.map((e) => e.a2025))}. En 2024, de ${rango(GRUPOS[0].escuelas.map((e) => e.a2024))}, ${rango(GRUPOS[1].escuelas.map((e) => e.a2024))} y ${rango(GRUPOS[2].escuelas.map((e) => e.a2024))}. Los tres años de cada escuela están en la <a href="#t-tabla">tabla de arriba</a>.</p>
   </div>
 </section>
+${bloqueDiagnostico("aciertos")}
 <section class="seccion seccion-estudiar" aria-labelledby="t-alcanza">
   <div class="contenedor contenedor-angosto">
     <h2 id="t-alcanza">¿A cuántos aciertos llega tu hijo o hija con lo que sabe hoy?</h2>

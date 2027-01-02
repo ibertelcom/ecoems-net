@@ -62,3 +62,31 @@ export function caminosExternos(ruta, campana, desc = {}) {
     })
     .join("")}</div>`;
 }
+
+// Bloque «¿Tu hijo o hija va bien?» hacia el diagnóstico de ecoems.app (plan de temporada, OK de Victor del 29-dic-2026).
+// Va en las páginas con más visitas: /aciertos/, /calculadora/, /prepas-cerca-de-mi/, /que-es-ecoems/ y las fichas de escuelas.
+// utm_content = slug de la página, para medir en ecoems.app (origen_utm_content) de qué página llega cada papá.
+// HTML estático sin imágenes ni JS: no mueve el contenido (CLS 0).
+export function bloqueDiagnostico(slug) {
+  const u = new URL(`${SITIO.app}/registro`);
+  u.searchParams.set("utm_source", "ecoems.net");
+  u.searchParams.set("utm_medium", "referral");
+  u.searchParams.set("utm_campaign", "bloque-diagnostico");
+  u.searchParams.set("utm_content", slug);
+  return `
+<section class="seccion diag-papas" aria-labelledby="t-diag-${slug}">
+  <div class="contenedor contenedor-angosto">
+    <div class="diag-caja">
+      <h2 id="t-diag-${slug}">¿Tu hijo o hija va bien? Haz el diagnóstico ECOEMS gratis</h2>
+      <p>Como papás, lo más difícil es no saber si va bien o si le falta. El diagnóstico te lo dice sin adivinar: son 64 preguntas, la mitad exacta del examen, y al terminar ves sus aciertos estimados y en qué materias necesita más práctica. Lo hace desde el celular, a su ritmo.</p>
+      <ul class="diag-lista">
+        <li>Gratis y sin tarjeta</li>
+        <li>Resultado por materia</li>
+        <li>Qué le falta para su escuela</li>
+      </ul>
+      <a class="boton diag-boton" href="${u.toString()}">Hacer el diagnóstico gratis</a>
+      <p class="diag-nota">ecoems.app lo hacemos los mismos papás detrás de ecoems.net. Ninguno de los dos es un sitio oficial: el registro al examen es solo en miderechomilugar.gob.mx.</p>
+    </div>
+  </div>
+</section>`;
+}

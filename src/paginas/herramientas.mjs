@@ -1,6 +1,6 @@
 // Herramientas (calculadora, comparador, armar opciones, escuelas por zona), escuelas sin examen y aviso de privacidad.
 import { ESCUELAS, GRUPOS, PREGUNTAS_EXAMEN, MARGEN_TEPO } from "../datos.mjs";
-import { caminosExternos } from "../externos.mjs";
+import { caminosExternos, bloqueDiagnostico } from "../externos.mjs";
 import { icono } from "../iconos.mjs";
 import { SITIO, utm } from "../plantilla.mjs";
 import { migas, cabeceraPagina, faqBloque, faqLd, paginaLd, ACTUALIZADO, EQUIPO, personaLd } from "../componentes.mjs";
@@ -77,6 +77,7 @@ ${cabeceraPagina({ img: "herramienta-calculadora-aciertos", migasHtml: d.migas.h
     <p class="nota-tabla">${icono("aviso", "ico")}<span>Es una referencia, no una garantía. Los aciertos de cada escuela cambian cada año. Datos: aciertos mínimos de asignación 2026; <a href="/aciertos/">ver tabla completa</a>. ¿Quieres filtrar por cercanía y por lo que quiere estudiar? Usa <a href="/prepas-cerca-de-mi/">Prepas cerca de mí</a>.</span></p>
   </div>
 </section>
+${bloqueDiagnostico("calculadora")}
 ${app("calculadora")}
 ${faqBloque(faq, "Preguntas sobre la calculadora")}
 ${datosJson()}`;
@@ -189,6 +190,7 @@ ${cabeceraPagina({ img: "prepas-cerca-de-mi-mapa", migasHtml: d.migas.html, h1: 
     <p>Respeta el límite de hasta 5 escuelas de la UNAM y 5 del IPN, descarta las que quedan fuera de la distancia que elegiste y ordena la lista de la más pedida a la menos pedida, que es como conviene registrarla. Luego puedes moverla a tu gusto en <a href="/armar-opciones/">Armar mis opciones</a> o revisar cada escuela en la <a href="/aciertos/">tabla de aciertos</a>.</p>
   </div>
 </section>
+${bloqueDiagnostico("prepas-cerca-de-mi")}
 ${app("prepas-cerca")}
 ${faqBloque(faq, "Preguntas sobre las prepas cerca de mí")}
 ${datosJson()}`;

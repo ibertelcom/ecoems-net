@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 // Una página por escuela: /escuelas/<slug>/
 import { ESCUELAS, PREGUNTAS_EXAMEN, MARGEN_TEPO, grupoDe, parecidas } from "../datos.mjs";
-import { caminosExternos } from "../externos.mjs";
+import { caminosExternos, bloqueDiagnostico } from "../externos.mjs";
 import { icono } from "../iconos.mjs";
 import { imagen, registrar, IMAGENES } from "../imagenes.mjs";
 import { SITIO, utm } from "../plantilla.mjs";
@@ -174,6 +174,7 @@ ${cercaSin.length ? `<section class="seccion seccion-blanca" aria-labelledby="t-
   </div>
 </section>` : ""}
 
+${bloqueDiagnostico(`escuelas-${e.slug}`)}
 <section class="seccion seccion-estudiar" aria-labelledby="t-alcanza">
   <div class="contenedor contenedor-angosto">
     <h2 id="t-alcanza">¿Le alcanza para ${articulo(e)} ${e.comun} con lo que sabe hoy?</h2>

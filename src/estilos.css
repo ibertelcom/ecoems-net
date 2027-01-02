@@ -1028,3 +1028,15 @@ li[id]:target .tarjeta-escuela { border-color: var(--verde); box-shadow: 0 0 0 3
 .alcanza[data-estado="alcanza"] .alcanza-res b { color: #9BE7B0; }
 .alcanza[data-estado="orilla"] .alcanza-res b { color: #FFD98A; }
 .alcanza[data-estado="reto"] .alcanza-res b { color: #FFB4AC; }
+
+/* Bloque «¿Tu hijo o hija va bien?» → diagnóstico en ecoems.app (29-dic-2026). Estático: no mueve el contenido. */
+.diag-papas { padding-top: 8px; padding-bottom: 8px; }
+.diag-caja { position: relative; padding: 22px 20px 20px; border-radius: var(--radio-lg); background: var(--verde-claro); border: 1px solid var(--linea); border-left: 6px solid var(--sol); }
+.diag-caja h2 { margin: 0 0 10px; font-size: clamp(1.25rem, 4.6vw, 1.6rem); line-height: 1.2; }
+.diag-caja p { margin: 0 0 12px; }
+.diag-lista { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.diag-lista li { padding: 6px 12px; border-radius: 999px; background: var(--superficie); border: 1px solid var(--linea); font-size: .92rem; font-weight: 600; }
+.diag-lista li::before { content: "✓ "; color: var(--verde); }
+.diag-boton { display: inline-flex; justify-content: center; min-height: 48px; }
+.diag-nota { margin: 14px 0 0 !important; font-size: .85rem; color: var(--suave); }
+@media (max-width: 480px) { .diag-boton { display: flex; width: 100%; } .diag-caja { padding: 18px 16px; } }
