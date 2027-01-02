@@ -130,8 +130,7 @@ ${d.antes ? d.antes() : ""}
 ${secciones}
 ${d.cta ? ctaHerramientas(d.cta) : ""}
 ${anteriorSiguiente(d.slug)}
-${d.slug === "que-es-ecoems" ? bloqueDiagnostico("que-es-ecoems") : ""}
-${d.sinCaminos ? "" : caminos(d.slug)}
+${d.slug === "que-es-ecoems" ? bloqueDiagnostico("que-es-ecoems") + "\n" : ""}${d.sinCaminos ? "" : caminos(d.slug)}
 <div class="anuncio" data-anuncio="proceso-${d.slug}" hidden></div>
 ${d.faq?.length ? faqBloque(d.faq, d.faqTitulo ?? "Preguntas frecuentes") : ""}`;
   return {
