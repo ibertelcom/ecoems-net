@@ -5,6 +5,7 @@ import { SISTEMAS } from "./sinexamen.mjs";
 
 const PROCESO = ["/que-es-ecoems/", "/mi-derecho-mi-lugar/", "/modalidades/", "/llave-mx/", "/registro/", "/correo/", "/fechas/", "/preinscripciones/", "/examen/", "/resultados/", "/no-quede/", "/como-elegir-opciones/", "/preguntas-frecuentes/"];
 const HERRAMIENTAS = ["/aciertos/", "/calculadora/", "/comparador/", "/armar-opciones/", "/prepas-cerca-de-mi/", "/mapa/"];
+const VIDEOS_R = ["/videos/", "/videos/que-es-ecoems/", "/videos/modalidades/", "/videos/aciertos-por-escuela/", "/videos/calculadora-de-aciertos/", "/videos/prepas-cerca-de-mi/", "/videos/como-elegir-opciones/", "/videos/prepas-sin-examen/", "/videos/llave-mx/", "/videos/no-quede/"];
 const HUBS = ["/escuelas/", "/escuelas/prepas-unam/", "/escuelas/cch-unam/", "/escuelas/vocacionales-ipn/", "/escuelas/sin-examen/", ...Object.values(SISTEMAS).map((s) => s.ruta)];
 
 export function llmsTxt(paginas) {
@@ -23,6 +24,9 @@ ${bloque(PROCESO)}
 
 ## Datos y herramientas
 ${bloque(HERRAMIENTAS)}
+
+## Videos (serie «El ECOEMS paso a paso», con transcripción)
+${bloque(VIDEOS_R)}
 
 ## Escuelas por sistema
 ${bloque(HUBS)}

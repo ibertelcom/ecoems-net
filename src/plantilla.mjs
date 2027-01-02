@@ -146,7 +146,7 @@ export function pie() {
       <p>Guía independiente del proceso ECOEMS y Mi Derecho, Mi Lugar para familias de la Ciudad de México y el Estado de México.</p>
       <p class="pie-aviso">${icono("aviso")}<span><b>No somos un sitio oficial.</b> El registro, las fechas y la asignación se hacen solo en <a href="https://www.miderechomilugar.gob.mx/" rel="noopener" target="_blank">miderechomilugar.gob.mx</a>.</span></p>
     </div>
-    ${col("El proceso", [["/que-es-ecoems/", "Qué es el ECOEMS"], ["/mi-derecho-mi-lugar/", "Mi Derecho, Mi Lugar"], ["/fechas/", "Fechas"], ["/registro/", "Registro"], ["/examen/", "El examen"], ["/resultados/", "Resultados"]])}
+    ${col("El proceso", [["/que-es-ecoems/", "Qué es el ECOEMS"], ["/mi-derecho-mi-lugar/", "Mi Derecho, Mi Lugar"], ["/fechas/", "Fechas"], ["/registro/", "Registro"], ["/examen/", "El examen"], ["/resultados/", "Resultados"], ["/videos/", "Videos paso a paso"]])}
     ${col("Escuelas", [["/aciertos/", "Aciertos por escuela"], ["/escuelas/prepas-unam/", "Prepas UNAM"], ["/escuelas/cch-unam/", "CCH UNAM"], ["/escuelas/vocacionales-ipn/", "Vocacionales IPN"], ["/escuelas/sin-examen/", "Prepas sin examen"], ["/escuelas/conalep/", "CONALEP"], ["/escuelas/colegio-de-bachilleres/", "Colegio de Bachilleres"], ["/escuelas/cetis-cbtis/", "CETIS y CBTIS"], ["/escuelas/iems/", "IEMS"]])}
     ${col("Para estudiar", [[utm(`${SITIO.lat}/mx/comipems/`, "pie"), "Examen simulacro ECOEMS gratis"], [utm(`${SITIO.lat}/mx/guias/comipems-ecoems/`, "pie"), "Guía ECOEMS con temario"], [utm(SITIO.app, "pie"), "Diagnóstico ECOEMS gratis"], [utm(`${SITIO.lat}/noticias/mx/convocatorias/convocatoria-ecoems/`, "pie"), "Convocatoria ECOEMS 2027"]])}
   </div>

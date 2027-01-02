@@ -7,7 +7,7 @@ import { documento, SITIO } from "./src/plantilla.mjs";
 import { IMAGENES } from "./src/imagenes.mjs";
 import { promptsImagenes } from "./src/prompts-imagenes.mjs";
 import { relacionadas } from "./src/relacionadas.mjs";
-import { bloqueVideo, videoLd } from "./src/videos.mjs";
+import { bloqueVideo, videoLd, videoPorRuta, miniatura } from "./src/videos.mjs";
 import { grafo } from "./src/grafo.mjs";
 import { llmsTxt } from "./src/llms.mjs";
 import * as inicio from "./src/paginas/inicio.mjs";
@@ -16,9 +16,10 @@ import * as escuela from "./src/paginas/escuela.mjs";
 import * as proceso from "./src/paginas/proceso.mjs";
 import * as herramientas from "./src/paginas/herramientas.mjs";
 import * as sinexamen from "./src/paginas/sinexamen.mjs";
+import * as videos from "./src/paginas/videos.mjs";
 import { datosMapaSin } from "./src/sinexamen.mjs";
 
-const PAGINAS = [inicio, proceso, aciertos, escuela, herramientas, sinexamen].flatMap((m) => m.paginas());
+const PAGINAS = [inicio, proceso, aciertos, escuela, herramientas, sinexamen, videos].flatMap((m) => m.paginas());
 const css = readFileSync(new URL("./src/estilos.css", import.meta.url), "utf8");
 const js = readFileSync(new URL("./src/app.js", import.meta.url), "utf8");
 const ver = createHash("sha1").update(css + js).digest("hex").slice(0, 8);
@@ -47,6 +48,14 @@ if (existsSync("src/vendor")) cpSync("src/vendor", "dist/vendor", { recursive: t
 }
 
 const imgsDePagina = {};
+// Entrada de sitemap de video, solo para las páginas de visualización /videos/<slug>/.
+const xmlEsc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function videoXml(ruta) {
+  const v = videoPorRuta(ruta);
+  if (!v) return "";
+  const [, mm = 0, ss = 0] = /PT(?:(\d+)M)?(?:(\d+)S)?/.exec(v.dur).map((x) => +x || 0);
+  return `<video:video><video:thumbnail_loc>${SITIO.dominio}${miniatura(v)}</video:thumbnail_loc><video:title>${xmlEsc(v.titulo)}</video:title><video:description>${xmlEsc(v.desc)}</video:description><video:player_loc>https://www.youtube.com/embed/${v.id}</video:player_loc><video:duration>${mm * 60 + ss}</video:duration><video:publication_date>${v.fecha}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>`;
+}
 // lastmod real por página: huella del contenido; si cambia, la fecha pasa a hoy (hora de CDMX). Se guarda en src/datos/lastmod.json.
 const HOY_MX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
 const RUTA_LASTMOD = "src/datos/lastmod.json";
@@ -102,7 +111,7 @@ writeFileSync("dist/ads.txt", "google.com, pub-0969997097193265, DIRECT, f08c47f
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /datos/resultados/\n\nSitemap: ${SITIO.dominio}/sitemap.xml\nSitemap: ${SITIO.dominio}/sitemap-indice.xml\n`);
 writeFileSync(
   "dist/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${PAGINAS.map((p) => `  <url><loc>${SITIO.dominio}${p.META.ruta}</loc><lastmod>${lastmod[p.META.ruta].iso}</lastmod>${(imgsDePagina[p.META.ruta] ?? []).map((f) => `<image:image><image:loc>${SITIO.dominio}/img/${f}</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${PAGINAS.map((p) => `  <url><loc>${SITIO.dominio}${p.META.ruta}</loc><lastmod>${lastmod[p.META.ruta].iso}</lastmod>${(imgsDePagina[p.META.ruta] ?? []).map((f) => `<image:image><image:loc>${SITIO.dominio}/img/${f}</image:loc></image:image>`).join("")}${videoXml(p.META.ruta)}</url>`).join("\n")}\n</urlset>\n`,
 );
 
 // Resultados por folio (Gaceta de ECOEMS): paquetes por prefijo + catálogo de claves para el buscador de /resultados/.
